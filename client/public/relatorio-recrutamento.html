@@ -1,0 +1,2426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auditoria de Recrutamento - Grupo OPUS | Fevereiro 2026</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #2d5a8e;
+      --accent: #e74c3c;
+      --accent-green: #27ae60;
+      --accent-orange: #f39c12;
+      --bg: #f8f9fa;
+      --card-bg: #ffffff;
+      --text: #2c3e50;
+      --text-light: #7f8c8d;
+      --border: #e0e6ed;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .page {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      min-height: 100vh;
+    }
+
+    @media print {
+      .page { max-width: 100%; }
+      .page-break { page-break-before: always; }
+      .no-print { display: none !important; }
+      body { background: white; }
+    }
+
+    @media (max-width: 768px) {
+      .cover { padding: 40px 20px; min-height: auto; }
+      .cover h1 { font-size: 28px; }
+      .cover h2 { font-size: 16px; }
+      .cover-stats { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .cover-stat .number { font-size: 24px; }
+      .cover-stat { padding: 16px 12px; }
+      .cover-footer { flex-direction: column; gap: 12px; font-size: 12px; }
+      .section { padding: 28px 16px; }
+      .section-title { font-size: 20px; }
+      .metric-grid { grid-template-columns: 1fr !important; }
+      .metric-grid.grid-4 { grid-template-columns: repeat(2, 1fr) !important; }
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+      .two-col { grid-template-columns: 1fr; }
+      .chart-bar-label { width: 100px; font-size: 11px; }
+      .chart-bar-value { width: 36px; font-size: 12px; }
+      table { font-size: 11px; display: block; overflow-x: auto; white-space: nowrap; }
+      table thead th { padding: 8px 10px; font-size: 10px; }
+      table tbody td { padding: 8px 10px; }
+      .strategy-card { padding: 18px 14px; }
+      .strategy-card h4 { font-size: 15px; flex-wrap: wrap; }
+      .timeline { padding-left: 28px; }
+      .toc { padding: 28px 16px; }
+      .roi-card { padding: 24px 16px; }
+      .roi-card .roi-value { font-size: 36px; }
+      .exec-summary { padding: 20px 16px; }
+      .highlight-number { font-size: 32px; }
+      .footer-doc { padding: 24px 16px; }
+      .alert-box { padding: 16px; }
+      .cover-badge { font-size: 10px; padding: 4px 12px; }
+      .section-number { width: 32px; height: 32px; font-size: 14px; }
+      .pipeline-flow { flex-wrap: wrap !important; }
+      .pipeline-flow > div { flex: 1 1 45% !important; min-width: 100px !important; }
+      .pipeline-flow > .pipeline-arrow { display: none !important; }
+    }
+
+    @media (max-width: 480px) {
+      .cover h1 { font-size: 24px; }
+      .cover-stats { grid-template-columns: 1fr 1fr; }
+      .kpi-row { grid-template-columns: 1fr 1fr; }
+      .chart-bar-item { flex-wrap: wrap; }
+      .chart-bar-label { width: 100%; text-align: left; font-size: 12px; margin-bottom: 2px; }
+      .chart-bar-track { min-width: 0; }
+      .section-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .roi-card .roi-value { font-size: 28px; }
+      table { font-size: 10px; }
+    }
+
+    .cover {
+      background: linear-gradient(135deg, var(--primary) 0%, #0a1628 100%);
+      color: white;
+      padding: 80px 60px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(231,76,60,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .cover::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(39,174,96,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background: rgba(231,76,60,0.2);
+      border: 1px solid rgba(231,76,60,0.4);
+      color: #ff6b6b;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 30px;
+    }
+
+    .cover h1 {
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .cover h1 span { color: #ff6b6b; }
+
+    .cover h2 {
+      font-size: 22px;
+      font-weight: 300;
+      opacity: 0.8;
+      margin-bottom: 40px;
+    }
+
+    .cover-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+      position: relative;
+    }
+
+    .cover-stat {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .cover-stat .number {
+      font-size: 36px;
+      font-weight: 800;
+      display: block;
+    }
+
+    .cover-stat .number.red { color: #ff6b6b; }
+    .cover-stat .number.orange { color: #f39c12; }
+    .cover-stat .number.green { color: #2ecc71; }
+
+    .cover-stat .label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.7;
+      margin-top: 4px;
+    }
+
+    .cover-footer {
+      margin-top: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      opacity: 0.6;
+      font-size: 13px;
+      position: relative;
+    }
+
+    .section {
+      padding: 50px 60px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .section-number {
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      color: white;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: var(--text-light);
+      font-weight: 400;
+    }
+
+    .alert-box {
+      background: linear-gradient(135deg, #fdf2f2 0%, #fff5f5 100%);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 24px 28px;
+      margin: 24px 0;
+    }
+
+    .alert-box.warning {
+      background: linear-gradient(135deg, #fffbf0 0%, #fff8e1 100%);
+      border-left-color: var(--accent-orange);
+    }
+
+    .alert-box.success {
+      background: linear-gradient(135deg, #f0faf4 0%, #e8f8f0 100%);
+      border-left-color: var(--accent-green);
+    }
+
+    .alert-box.info {
+      background: linear-gradient(135deg, #f0f4ff 0%, #e8f0fe 100%);
+      border-left-color: var(--primary-light);
+    }
+
+    .alert-box h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .alert-box.warning h4 { color: #e67e22; }
+    .alert-box h4 { color: var(--accent); }
+    .alert-box.success h4 { color: var(--accent-green); }
+    .alert-box.info h4 { color: var(--primary-light); }
+
+    .alert-box p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .metric-grid.grid-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .metric-card {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .metric-card .value {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .metric-card .value.danger { color: var(--accent); }
+    .metric-card .value.warning { color: var(--accent-orange); }
+    .metric-card .value.success { color: var(--accent-green); }
+
+    .metric-card .metric-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 20px 0;
+      font-size: 13px;
+    }
+
+    table thead th {
+      background: var(--primary);
+      color: white;
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    table thead th:first-child { border-radius: 8px 0 0 0; }
+    table thead th:last-child { border-radius: 0 8px 0 0; }
+
+    table tbody td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    table tbody tr:hover { background: #f8f9ff; }
+
+    table tbody tr:last-child td:first-child { border-radius: 0 0 0 8px; }
+    table tbody tr:last-child td:last-child { border-radius: 0 0 8px 0; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .badge-red { background: #fde8e8; color: #c0392b; }
+    .badge-orange { background: #fef3e2; color: #d68910; }
+    .badge-green { background: #e8f8f0; color: #1e8449; }
+    .badge-blue { background: #e8f0fe; color: #2874a6; }
+    .badge-gray { background: #eaecee; color: #566573; }
+
+    .progress-bar {
+      background: #e9ecef;
+      border-radius: 10px;
+      height: 10px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.5s;
+    }
+
+    .progress-fill.red { background: linear-gradient(90deg, #e74c3c, #c0392b); }
+    .progress-fill.orange { background: linear-gradient(90deg, #f39c12, #e67e22); }
+    .progress-fill.green { background: linear-gradient(90deg, #27ae60, #1e8449); }
+    .progress-fill.blue { background: linear-gradient(90deg, #3498db, #2874a6); }
+
+    .strategy-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      margin: 16px 0;
+      transition: box-shadow 0.2s;
+    }
+
+    .strategy-card:hover {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .strategy-card h4 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .strategy-card h4 .icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .strategy-card ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .strategy-card li {
+      padding: 6px 0;
+      padding-left: 20px;
+      position: relative;
+      font-size: 14px;
+      color: #444;
+    }
+
+    .strategy-card li::before {
+      content: '>';
+      position: absolute;
+      left: 0;
+      color: var(--primary-light);
+      font-weight: 700;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+      margin: 24px 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 28px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -33px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid white;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .timeline-item h5 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .timeline-item .period {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .timeline-item p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin: 20px 0;
+    }
+
+    .highlight-number {
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .chart-bar-container { margin: 16px 0; }
+
+    .chart-bar-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .chart-bar-label {
+      width: 200px;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .chart-bar-track {
+      flex: 1;
+      height: 24px;
+      background: #f0f2f5;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .chart-bar-fill {
+      height: 100%;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      padding-left: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: white;
+      min-width: 40px;
+    }
+
+    .chart-bar-value {
+      width: 50px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .toc {
+      padding: 50px 60px;
+      background: #fafbfc;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toc h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 24px;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .toc-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toc-list li .num {
+      width: 28px;
+      height: 28px;
+      background: var(--primary);
+      color: white;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .toc-list li a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 15px;
+    }
+
+    .toc-list li a:hover { color: var(--primary); }
+
+    .exec-summary {
+      background: linear-gradient(135deg, #f0f4ff 0%, #fafbff 100%);
+      border: 1px solid #d6e0f5;
+      border-radius: 12px;
+      padding: 30px;
+      margin: 20px 0;
+    }
+
+    .exec-summary p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #344;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .kpi-item {
+      text-align: center;
+      padding: 16px;
+      background: white;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .kpi-item .kpi-val {
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .kpi-item .kpi-lbl {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    .footer-doc {
+      background: var(--primary);
+      color: white;
+      padding: 40px 60px;
+      text-align: center;
+    }
+
+    .footer-doc p {
+      opacity: 0.7;
+      font-size: 13px;
+    }
+
+    .action-priority {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .action-priority.urgent { background: #fde8e8; color: #c0392b; }
+    .action-priority.high { background: #fef3e2; color: #d68910; }
+    .action-priority.medium { background: #e8f0fe; color: #2874a6; }
+
+    .roi-card {
+      background: linear-gradient(135deg, #1e3a5f 0%, #0a1628 100%);
+      color: white;
+      border-radius: 16px;
+      padding: 36px;
+      margin: 24px 0;
+      text-align: center;
+    }
+
+    .roi-card h3 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      opacity: 0.7;
+      margin-bottom: 12px;
+    }
+
+    .roi-card .roi-value {
+      font-size: 52px;
+      font-weight: 900;
+      color: #2ecc71;
+    }
+
+    .roi-card .roi-desc {
+      font-size: 14px;
+      opacity: 0.8;
+      margin-top: 8px;
+    }
+
+    .print-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      z-index: 100;
+    }
+
+    .print-btn:hover { background: var(--primary-light); }
+  </style>
+</head>
+<body>
+
+<button class="print-btn no-print" onclick="window.print()" data-testid="btn-print">Salvar PDF / Imprimir</button>
+
+<div class="page">
+
+  <!-- CAPA -->
+  <div class="cover">
+    <div class="cover-badge">DOCUMENTO CONFIDENCIAL</div>
+    <h1>Auditoria Estrategica<br>de <span>Recrutamento</span></h1>
+    <h2>Diagnostico completo, analise de impacto financeiro e<br>plano de acao para eliminacao do backlog de vagas</h2>
+
+    <div class="cover-stats">
+      <div class="cover-stat">
+        <span class="number red">245</span>
+        <span class="label">Vagas em Aberto</span>
+      </div>
+      <div class="cover-stat">
+        <span class="number orange">R$ 685K</span>
+        <span class="label">Faturamento Perdido/Mes</span>
+      </div>
+      <div class="cover-stat">
+        <span class="number red">33%</span>
+        <span class="label">Fora do SLA</span>
+      </div>
+      <div class="cover-stat">
+        <span class="number orange">23 dias</span>
+        <span class="label">Tempo Medio Abertas</span>
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <div>
+        <strong>Grupo OPUS</strong><br>
+        OPUS Logistica | OPUS Servicos | OPUS Manutencao | OPUS Consultoria
+      </div>
+      <div style="text-align: right">
+        <strong>Fevereiro 2026</strong><br>
+        Gente &amp; Pessoas - VagasPro
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMARIO -->
+  <div class="toc">
+    <h3>Sumario Executivo</h3>
+    <ol class="toc-list">
+      <li><span class="num">1</span><a href="#panorama">Panorama Geral - Diagnostico da Situacao Atual</a></li>
+      <li><span class="num">2</span><a href="#impacto">Impacto Financeiro - O Custo das Vagas em Aberto</a></li>
+      <li><span class="num">3</span><a href="#empresas">Analise por Empresa - Performance de Recrutamento</a></li>
+      <li><span class="num">4</span><a href="#localidades">Analise Geografica - Mapa de Dificuldades por Regiao</a></li>
+      <li><span class="num">5</span><a href="#departamentos">Analise por Departamento e Tipo de Vaga</a></li>
+      <li><span class="num">6</span><a href="#gargalos">Analise de Gargalos no Pipeline de Recrutamento</a></li>
+      <li><span class="num">7</span><a href="#estrategias">Estrategias Recomendadas para Acelerar o Recrutamento</a></li>
+      <li><span class="num">8</span><a href="#plano">Plano de Acao - Cronograma de 90 Dias</a></li>
+      <li><span class="num">9</span><a href="#roi">Projecao de ROI e Resultados Esperados</a></li>
+      <li><span class="num">10</span><a href="#conclusao">Conclusao e Proximos Passos</a></li>
+    </ol>
+  </div>
+
+  <!-- RESUMO EXECUTIVO -->
+  <div class="section">
+    <div class="exec-summary">
+      <p>
+        <strong>Resumo:</strong> O Grupo OPUS opera atualmente com <strong>245 vagas em aberto</strong> distribuidas em 4 empresas, 
+        das quais <strong>137 sao produtivas</strong>, representando um faturamento perdido estimado de <strong>R$ 685.000 por mes</strong> (baseado no valor medio que o cliente paga por colaborador alocado). Do total, 
+        <strong>82 vagas (33%) encontram-se fora do prazo de SLA</strong>, sinalizando atrasos criticos no processo de recrutamento. 
+        A concentracao maior esta na OPUS Logistica (118 vagas, 48%) e OPUS Servicos Especializados (75 vagas, 31%). 
+        O departamento de Mobilidade lidera com 118 posicoes abertas, seguido por Facilities com 83. 
+        Este documento apresenta um diagnostico completo com estrategias baseadas em dados e melhores praticas de mercado 
+        para eliminacao acelerada desse backlog, com meta de reducao de 70% em 90 dias.
+      </p>
+    </div>
+  </div>
+
+  <!-- SECAO 1 - PANORAMA GERAL -->
+  <div class="section page-break" id="panorama">
+    <div class="section-header">
+      <div class="section-number">1</div>
+      <div>
+        <div class="section-title">Panorama Geral</div>
+        <div class="section-subtitle">Diagnostico completo da situacao atual de recrutamento</div>
+      </div>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <div class="value danger">245</div>
+        <div class="metric-label">Vagas em Aberto</div>
+      </div>
+      <div class="metric-card">
+        <div class="value warning">23 dias</div>
+        <div class="metric-label">Tempo Medio em Aberto</div>
+      </div>
+      <div class="metric-card">
+        <div class="value danger">33%</div>
+        <div class="metric-label">Fora do SLA (82 vagas)</div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 18px; margin: 30px 0 16px; font-weight: 700;">Historico do Banco de Vagas</h3>
+
+    <div class="kpi-row">
+      <div class="kpi-item">
+        <div class="kpi-val" style="color: var(--primary)">591</div>
+        <div class="kpi-lbl">Total Historico</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-val" style="color: var(--accent-green)">270</div>
+        <div class="kpi-lbl">Fechadas</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-val" style="color: var(--text-light)">116</div>
+        <div class="kpi-lbl">Canceladas/Outras</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-val" style="color: var(--accent)">245</div>
+        <div class="kpi-lbl">Em Aberto</div>
+      </div>
+    </div>
+
+    <div class="alert-box">
+      <h4>Alerta Critico: Taxa de Vagas em Aberto em 41%</h4>
+      <p>Do total de 591 vagas registradas no sistema, 245 (41%) permanecem em aberto. Considerando que 270 vagas ja foram fechadas, o ritmo atual precisa acelerar significativamente para absorver o backlog acumulado sem mudanca de estrategia.</p>
+    </div>
+
+    <h3 style="font-size: 18px; margin: 30px 0 16px; font-weight: 700;">Distribuicao por Status</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Status</th>
+          <th>Quantidade</th>
+          <th>Media Dias em Aberto</th>
+          <th>Situacao</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Em Recrutamento</strong></td>
+          <td>148</td>
+          <td>22 dias</td>
+          <td><span class="badge badge-red">Critico</span></td>
+        </tr>
+        <tr>
+          <td><strong>Documento</strong></td>
+          <td>47</td>
+          <td>21 dias</td>
+          <td><span class="badge badge-orange">Atencao</span></td>
+        </tr>
+        <tr>
+          <td><strong>Aprovada</strong></td>
+          <td>18</td>
+          <td>3 dias</td>
+          <td><span class="badge badge-green">OK</span></td>
+        </tr>
+        <tr>
+          <td><strong>Aberto</strong></td>
+          <td>16</td>
+          <td>3 dias</td>
+          <td><span class="badge badge-green">OK</span></td>
+        </tr>
+        <tr>
+          <td><strong>Em DP</strong></td>
+          <td>13</td>
+          <td>25 dias</td>
+          <td><span class="badge badge-blue">Em Processo</span></td>
+        </tr>
+        <tr>
+          <td><strong>Em Admissao</strong></td>
+          <td>3</td>
+          <td>24 dias</td>
+          <td><span class="badge badge-green">Finalizando</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-size: 18px; margin: 30px 0 16px; font-weight: 700;">Aging das Vagas - Tempo em Aberto</h3>
+
+    <div class="chart-bar-container">
+      <div class="chart-bar-item">
+        <div class="chart-bar-label">0-7 dias</div>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 67%; background: #27ae60;">49</div></div>
+        <div class="chart-bar-value" style="color: #27ae60">49</div>
+      </div>
+      <div class="chart-bar-item">
+        <div class="chart-bar-label">8-14 dias</div>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 53%; background: #2ecc71;">39</div></div>
+        <div class="chart-bar-value" style="color: #2ecc71">39</div>
+      </div>
+      <div class="chart-bar-item">
+        <div class="chart-bar-label">15-21 dias</div>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 27%; background: #f39c12;">20</div></div>
+        <div class="chart-bar-value" style="color: #f39c12">20</div>
+      </div>
+      <div class="chart-bar-item">
+        <div class="chart-bar-label">22-30 dias</div>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 11%; background: #e67e22;">8</div></div>
+        <div class="chart-bar-value" style="color: #e67e22">8</div>
+      </div>
+      <div class="chart-bar-item">
+        <div class="chart-bar-label">31-45 dias</div>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 100%; background: #e74c3c;">73</div></div>
+        <div class="chart-bar-value" style="color: #e74c3c">73</div>
+      </div>
+      <div class="chart-bar-item">
+        <div class="chart-bar-label">46+ dias</div>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 22%; background: #c0392b;">16</div></div>
+        <div class="chart-bar-value" style="color: #c0392b">16</div>
+      </div>
+    </div>
+
+    <div class="alert-box warning">
+      <h4>33% das vagas estao abertas ha mais de 30 dias</h4>
+      <p>82 vagas (33%) ultrapassaram 1 mes de abertura. O benchmark do mercado para posicoes operacionais (facilities, logistica, manutencao) e de 15-21 dias. A empresa esta acima do tempo ideal de fechamento em parte do backlog, gerando perda acumulada de faturamento.</p>
+    </div>
+  </div>
+
+  <!-- SECAO 2 - IMPACTO FINANCEIRO -->
+  <div class="section page-break" id="impacto">
+    <div class="section-header">
+      <div class="section-number">2</div>
+      <div>
+        <div class="section-title">Impacto Financeiro</div>
+        <div class="section-subtitle">O verdadeiro custo das vagas produtivas em aberto para o faturamento</div>
+      </div>
+    </div>
+
+    <div class="alert-box warning">
+      <h4>Importante: Analise baseada apenas em vagas PRODUTIVAS</h4>
+      <p>Das 245 vagas em aberto, <strong>137 sao produtivas</strong> (geram faturamento direto ao cliente quando preenchidas) e <strong>108 sao improdutivas</strong> (custos internos da operacao). O impacto financeiro abaixo considera apenas as vagas produtivas, pois sao elas que representam receita perdida.</p>
+    </div>
+
+    <div class="roi-card">
+      <h3>Faturamento Mensal Perdido - Vagas Produtivas</h3>
+      <div class="roi-value">R$ 685.000</div>
+      <div class="roi-desc">Valor que deixa de ser faturado mensalmente por 137 posicoes produtivas nao preenchidas<br><small style="opacity: 0.6;">(Calculo: 137 vagas x ~R$ 5.000 de faturamento medio por colaborador alocado)</small></div>
+    </div>
+
+    <h3 style="font-size: 18px; margin: 20px 0 12px; font-weight: 700;">Composicao do Calculo</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Tipo de Contrato</th>
+          <th>Vagas Produtivas</th>
+          <th>Faturamento Medio/Colaborador</th>
+          <th>Faturamento Perdido/Mes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Intermitente</strong></td>
+          <td>75</td>
+          <td>~R$ 3.500/mes*</td>
+          <td><strong>R$ 262.500</strong></td>
+        </tr>
+        <tr>
+          <td><strong>CLT</strong></td>
+          <td>60</td>
+          <td>~R$ 6.000/mes</td>
+          <td><strong>R$ 360.000</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Temporario</strong></td>
+          <td>1</td>
+          <td>~R$ 9.000/mes</td>
+          <td><strong>R$ 9.000</strong></td>
+        </tr>
+        <tr>
+          <td><strong>PJ</strong></td>
+          <td>1</td>
+          <td>~R$ 20.000/mes</td>
+          <td><strong>R$ 20.000</strong></td>
+        </tr>
+        <tr style="background: #f0f4ff;">
+          <td><strong>TOTAL</strong></td>
+          <td><strong>137</strong></td>
+          <td><strong>~R$ 5.000 (media)</strong></td>
+          <td><strong style="color: var(--accent);">~R$ 685.000</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="font-size: 12px; color: var(--text-light); margin-top: 8px;">* Vagas intermitentes (principalmente Mobilidade) tem faturamento menor pois a jornada nao e fixa - o valor por colaborador varia conforme a demanda do cliente. Os valores acima representam a media do que o cliente paga por colaborador alocado em cada modalidade de contrato.</p>
+
+    <div class="alert-box">
+      <h4>Projecao de Perda Acumulada</h4>
+      <p>Considerando que as 137 vagas produtivas estao abertas ha uma media de 23 dias, a perda acumulada ate o momento e de aproximadamente <strong>R$ 525.000</strong>. Se nenhuma acao for tomada em 90 dias, a perda acumulada pode chegar a <strong>R$ 2.055.000</strong>.</p>
+    </div>
+
+    <h3 style="font-size: 18px; margin: 30px 0 16px; font-weight: 700;">Vagas Produtivas por Empresa</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Empresa</th>
+          <th>Vagas Produtivas</th>
+          <th>Media Dias Aberta</th>
+          <th>Criticidade</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>OPUS Logistica</strong></td>
+          <td>81</td>
+          <td>13 dias</td>
+          <td><span class="badge badge-red">Critico</span></td>
+        </tr>
+        <tr>
+          <td><strong>OPUS Servicos Especializados</strong></td>
+          <td>31</td>
+          <td>10 dias</td>
+          <td><span class="badge badge-orange">Atencao</span></td>
+        </tr>
+        <tr>
+          <td><strong>OPUS Consultoria</strong></td>
+          <td>21</td>
+          <td>7 dias</td>
+          <td><span class="badge badge-green">OK</span></td>
+        </tr>
+        <tr>
+          <td><strong>OPUS Manutencao</strong></td>
+          <td>4</td>
+          <td>12 dias</td>
+          <td><span class="badge badge-orange">Atencao</span></td>
+        </tr>
+        <tr style="background: #f0f4ff;">
+          <td><strong>TOTAL</strong></td>
+          <td><strong>137</strong></td>
+          <td>23 dias</td>
+          <td>-</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="two-col" style="margin-top: 30px;">
+      <div>
+        <h3 style="font-size: 18px; margin-bottom: 16px; font-weight: 700;">Motivo de Abertura</h3>
+        <div class="metric-card" style="text-align: left;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+            <span><strong>Aumento de Quadro</strong></span>
+            <span class="badge badge-orange">132 vagas (54%)</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill orange" style="width: 54%"></div></div>
+          <div style="display: flex; justify-content: space-between; margin-top: 16px; margin-bottom: 12px;">
+            <span><strong>Substituicao</strong></span>
+            <span class="badge badge-red">113 vagas (46%)</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill red" style="width: 46%"></div></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size: 18px; margin-bottom: 16px; font-weight: 700;">Tipo de Contrato</h3>
+        <div class="metric-card" style="text-align: left;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+            <span><strong>Intermitente</strong></span>
+            <span class="badge badge-green">125 vagas (51%)</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill green" style="width: 51%"></div></div>
+          <div style="display: flex; justify-content: space-between; margin-top: 16px; margin-bottom: 12px;">
+            <span><strong>CLT</strong></span>
+            <span class="badge badge-blue">117 vagas (48%)</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill blue" style="width: 48%"></div></div>
+          <div style="display: flex; justify-content: space-between; margin-top: 16px; margin-bottom: 12px;">
+            <span><strong>Temporario / PJ</strong></span>
+            <span class="badge badge-gray">3 vagas (2%)</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 2%; background: #bdc3c7;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert-box warning">
+      <h4>52% das vagas sao por substituicao - Sinal de turnover elevado</h4>
+      <p>Mais da metade das vagas abertas se devem a substituicao de colaboradores que sairam. Isso indica um problema estrutural de retencao. Cada substituicao custa em media 1,5x o salario mensal do cargo entre recrutamento, treinamento e perda de produtividade. Investir em retencao pode reduzir significativamente essa demanda.</p>
+    </div>
+  </div>
+
+  <!-- SECAO 3 - ANALISE POR EMPRESA -->
+  <div class="section page-break" id="empresas">
+    <div class="section-header">
+      <div class="section-number">3</div>
+      <div>
+        <div class="section-title">Analise por Empresa</div>
+        <div class="section-subtitle">Performance de recrutamento de cada unidade de negocio</div>
+      </div>
+    </div>
+
+    <div class="strategy-card" style="border-left: 4px solid #e74c3c;">
+      <h4><span class="icon" style="background: #fde8e8; color: #e74c3c;">1</span> OPUS Logistica - 118 vagas (48% do total)</h4>
+      <div class="metric-grid grid-4">
+        <div class="metric-card">
+          <div class="value danger" style="font-size: 24px;">75</div>
+          <div class="metric-label">Em Recrutamento</div>
+        </div>
+        <div class="metric-card">
+          <div class="value warning" style="font-size: 24px;">33</div>
+          <div class="metric-label">Documento</div>
+        </div>
+        <div class="metric-card">
+          <div class="value warning" style="font-size: 24px;">9</div>
+          <div class="metric-label">Em DP</div>
+        </div>
+        <div class="metric-card">
+          <div class="value" style="font-size: 24px;">19 dias</div>
+          <div class="metric-label">Media Dias</div>
+        </div>
+      </div>
+      <p style="font-size: 14px; color: #555; margin-top: 12px;">
+        <strong>Diagnostico:</strong> Principal gargalo do grupo. 75 vagas em recrutamento ativo e 33 em fase de documentacao. 
+        A maioria sao contratos para Mobilidade. O alto volume indica necessidade de recrutamento em massa com abordagem diferenciada.
+        Os 9 candidatos em DP precisam de destravar urgente - sao posicoes ja selecionadas mas paradas na burocracia.
+      </p>
+    </div>
+
+    <div class="strategy-card" style="border-left: 4px solid #f39c12;">
+      <h4><span class="icon" style="background: #fef3e2; color: #f39c12;">2</span> OPUS Servicos Especializados - 75 vagas (31%)</h4>
+      <div class="metric-grid grid-4">
+        <div class="metric-card">
+          <div class="value danger" style="font-size: 24px;">43</div>
+          <div class="metric-label">Em Recrutamento</div>
+        </div>
+        <div class="metric-card">
+          <div class="value warning" style="font-size: 24px;">14</div>
+          <div class="metric-label">Aberto</div>
+        </div>
+        <div class="metric-card">
+          <div class="value" style="font-size: 24px;">9</div>
+          <div class="metric-label">Documento</div>
+        </div>
+        <div class="metric-card">
+          <div class="value" style="font-size: 24px;">7+2</div>
+          <div class="metric-label">Aprov./DP</div>
+        </div>
+      </div>
+      <p style="font-size: 14px; color: #555; margin-top: 12px;">
+        <strong>Diagnostico:</strong> 14 vagas ainda em status aberto aguardando inicio do recrutamento. 43 vagas em recrutamento ativo com media de 19 dias. 
+        7 vagas aprovadas recentemente sao oportunidade de acao rapida. 9 em documentacao e 2 em DP que precisam de destravar urgente.
+      </p>
+    </div>
+
+    <div class="strategy-card" style="border-left: 4px solid #3498db;">
+      <h4><span class="icon" style="background: #e8f0fe; color: #3498db;">3</span> OPUS Manutencao - 31 vagas (13%)</h4>
+      <div class="metric-grid grid-4">
+        <div class="metric-card">
+          <div class="value" style="font-size: 24px;">23</div>
+          <div class="metric-label">Em Recrutamento</div>
+        </div>
+        <div class="metric-card">
+          <div class="value warning" style="font-size: 24px;">31 dias</div>
+          <div class="metric-label">Media Dias</div>
+        </div>
+        <div class="metric-card">
+          <div class="value" style="font-size: 24px;">4</div>
+          <div class="metric-label">Documento</div>
+        </div>
+        <div class="metric-card">
+          <div class="value warning" style="font-size: 24px;">2+2</div>
+          <div class="metric-label">Aberto/DP</div>
+        </div>
+      </div>
+      <p style="font-size: 14px; color: #555; margin-top: 12px;">
+        <strong>Diagnostico:</strong> Empresa com o maior tempo medio de vaga em aberto (36 dias). Vagas de manutencao exigem perfil tecnico mais especializado, justificando parcialmente o tempo maior. 
+        As 3 vagas reprovadas precisam de reprocessamento imediato - possivelmente com revisao de perfil ou salario.
+      </p>
+    </div>
+
+    <div class="strategy-card" style="border-left: 4px solid #27ae60;">
+      <h4><span class="icon" style="background: #e8f8f0; color: #27ae60;">4</span> OPUS Consultoria - 21 vagas (9%)</h4>
+      <div class="metric-grid">
+        <div class="metric-card">
+          <div class="value" style="font-size: 24px;">7</div>
+          <div class="metric-label">Em Recrutamento</div>
+        </div>
+        <div class="metric-card">
+          <div class="value success" style="font-size: 24px;">7 dias</div>
+          <div class="metric-label">Media Dias</div>
+        </div>
+        <div class="metric-card">
+          <div class="value" style="font-size: 24px;">11</div>
+          <div class="metric-label">Aprovada</div>
+        </div>
+      </div>
+      <p style="font-size: 14px; color: #555; margin-top: 12px;">
+        <strong>Diagnostico:</strong> Melhor performance entre as empresas do grupo. Menor tempo medio (7 dias) e 11 vagas ja aprovadas prontas para recrutar. 
+        Modelo pode servir de referencia para as demais. Foco em vagas de maior qualificacao com salarios mais atrativos.
+      </p>
+    </div>
+  </div>
+
+  <!-- SECAO 4 - ANALISE GEOGRAFICA -->
+  <div class="section page-break" id="localidades">
+    <div class="section-header">
+      <div class="section-number">4</div>
+      <div>
+        <div class="section-title">Analise Geografica</div>
+        <div class="section-subtitle">Mapa de concentracao e dificuldade por regiao</div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 18px; margin: 20px 0 16px; font-weight: 700;">Top 15 Localidades com Mais Vagas em Aberto</h3>
+
+    <div class="chart-bar-container">
+      <div class="chart-bar-item">
+        <div class="chart-bar-label">Jeceaba (MG)</div>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 100%; background: #e74c3c;">40</div></div>
+        <div class="chart-bar-value" style="color: #e74c3c">40</div>
+      </div>
+      <div class="chart-bar-item">
+        <div class="chart-bar-label">Belo Horizonte (MG)</div>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 55%; background: #e67e22;">22</div></div>
+        <div class="chart-bar-value" style="color: #e67e22">22</div>
+      </div>
+      <div class="chart-bar-item">
+        <div class="chart-bar-label">Lagoa Santa (MG)</div>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 40%; background: #f39c12;">16</div></div>
+        <div class="chart-bar-value" style="color: #f39c12">16</div>
+      </div>
+      <div class="chart-bar-item">
+        <div class="chart-bar-label">Curitiba (PR)</div>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 27.5%; background: #3498db;">11</div></div>
+        <div class="chart-bar-value">11</div>
+      </div>
+      <div class="chart-bar-item">
+        <div class="chart-bar-label">Cuiaba (MT)</div>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 25%; background: #e67e22;">10</div></div>
+        <div class="chart-bar-value" style="color: #e67e22">10</div>
+      </div>
+      <div class="chart-bar-item">
+        <div class="chart-bar-label">Sao Paulo (SP)</div>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 25%; background: #f39c12;">10</div></div>
+        <div class="chart-bar-value" style="color: #f39c12">10</div>
+      </div>
+      <div class="chart-bar-item">
+        <div class="chart-bar-label">Goiania (GO)</div>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 17.5%; background: #e67e22;">7</div></div>
+        <div class="chart-bar-value" style="color: #e67e22">7</div>
+      </div>
+      <div class="chart-bar-item">
+        <div class="chart-bar-label">S. Bernardo do Campo (SP)</div>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 15%; background: #3498db;">6</div></div>
+        <div class="chart-bar-value">6</div>
+      </div>
+      <div class="chart-bar-item">
+        <div class="chart-bar-label">Piraquara (PR)</div>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 15%; background: #27ae60;">6</div></div>
+        <div class="chart-bar-value">6</div>
+      </div>
+      <div class="chart-bar-item">
+        <div class="chart-bar-label">Nova Odessa (SP)</div>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 12.5%; background: #27ae60;">5</div></div>
+        <div class="chart-bar-value">5</div>
+      </div>
+      <div class="chart-bar-item">
+        <div class="chart-bar-label">Jacutinga (MG)</div>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 12.5%; background: #3498db;">5</div></div>
+        <div class="chart-bar-value">5</div>
+      </div>
+      <div class="chart-bar-item">
+        <div class="chart-bar-label">Araraquara (SP)</div>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 10%; background: #3498db;">4</div></div>
+        <div class="chart-bar-value">4</div>
+      </div>
+      <div class="chart-bar-item">
+        <div class="chart-bar-label">Sorocaba (SP)</div>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 10%; background: #3498db;">4</div></div>
+        <div class="chart-bar-value">4</div>
+      </div>
+    </div>
+
+    <div class="alert-box">
+      <h4>Concentracao em Minas Gerais: 45%+ das vagas</h4>
+      <p>Jeceaba + Belo Horizonte + Lagoa Santa + Jacutinga representam quase metade das posicoes abertas. Isso exige uma estrategia regionalizada forte com parceiros locais, presenca em comunidades e acao presencial.</p>
+    </div>
+
+    <h3 style="font-size: 18px; margin: 30px 0 16px; font-weight: 700;">Localidades Criticas - Diagnostico Detalhado e Plano de Acao</h3>
+
+    <p style="font-size: 14px; color: #555; margin-bottom: 24px;">Abaixo, cada localidade critica e analisada individualmente com seus dados especificos, justificativa do diagnostico, e plano de execucao detalhado baseado no perfil das vagas e do mercado local.</p>
+
+    <!-- JECEABA -->
+    <div class="strategy-card" style="border-left: 4px solid #e74c3c;">
+      <h4>
+        <span class="icon" style="background: #fde8e8; color: #e74c3c;">&#9888;</span>
+        Jeceaba (MG) - 40 vagas <span class="action-priority urgent">CRITICO</span>
+      </h4>
+      <div class="metric-grid grid-4">
+        <div class="metric-card">
+          <div class="value danger" style="font-size: 22px;">40</div>
+          <div class="metric-label">Vagas Totais</div>
+        </div>
+        <div class="metric-card">
+          <div class="value warning" style="font-size: 22px;">36 dias</div>
+          <div class="metric-label">Media em Aberto</div>
+        </div>
+        <div class="metric-card">
+          <div class="value danger" style="font-size: 22px;">33/40</div>
+          <div class="metric-label">Fora do SLA (83%)</div>
+        </div>
+        <div class="metric-card">
+          <div class="value" style="font-size: 22px;">100%</div>
+          <div class="metric-label">Substituicao</div>
+        </div>
+      </div>
+
+      <div style="background: #fdf2f2; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Dados do Problema:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li><strong>Clientes atendidos:</strong> VALLOUREC Jeceaba (Areas Verdes + Limpeza) e VALLOUREC Barreiro (Areas Verdes)</li>
+          <li><strong>Empresas responsaveis:</strong> OPUS Manutencao + OPUS Servicos Especializados</li>
+          <li><strong>Departamento:</strong> 100% FACILITIES - vagas operacionais de baixa qualificacao</li>
+          <li><strong>Cargos:</strong> Capineiro (14 vagas), Auxiliar de Servicos Gerais (19 vagas), Jardineiro (1), Ajudante de Varricao (1), Eletricista (1), Mecanico de Refrigeracao (1), Eletromecanico (1), Auxiliar de Refrigeracao (1), Auxiliar de Limpeza (1)</li>
+          <li><strong>Contrato:</strong> 100% CLT - salario medio de R$ 1.550/mes</li>
+          <li><strong>100% por substituicao:</strong> Todas as 40 vagas sao por saida de funcionarios - evidencia clara de turnover elevado na operacao VALLOUREC</li>
+          <li><strong>9 vagas paradas em DP:</strong> Aguardando conclusao de ambientacao, PCMSO e PGR ha mais de 30 dias</li>
+          <li><strong>4 vagas reprovadas:</strong> Candidatos nao aceitos - necessidade de revisao de perfil</li>
+        </ul>
+      </div>
+
+      <div style="background: #fff8e1; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Por que esta localidade e critica:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li>Jeceaba tem populacao de aproximadamente <strong>9.000 habitantes</strong> - o pool de mao de obra local e extremamente limitado para 40 vagas</li>
+          <li>A taxa de substituicao de 100% indica que os funcionarios estao saindo sistematicamente - o problema nao e so recrutamento, e retencao</li>
+          <li>Salario de R$ 1.550 para funcoes braçais pode estar abaixo do que a VALLOUREC (ou empreiteiras concorrentes) paga diretamente</li>
+          <li>9 vagas paradas ha 30+ dias por atrasos nos processos de ambientacao, PCMSO e PGR - gargalo burocratico interno que impede a finalizacao das admissoes</li>
+          <li>Com 83% fora do SLA, a operacao no cliente esta comprometida e pode gerar penalidades contratuais</li>
+        </ul>
+      </div>
+
+      <div style="background: #e8f8f0; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Plano de Execucao Detalhado:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li><strong>Semana 1:</strong> Acao urgente para destravar as 9 vagas paradas em DP - agilizar processos de ambientacao, PCMSO e PGR junto a medicina do trabalho e seguranca. Entender motivo das 4 reprovacoes e alinhar perfil</li>
+          <li><strong>Semana 1-2:</strong> Organizar mutirao presencial de recrutamento em <strong>Congonhas (54 mil hab.), Ouro Branco (38 mil hab.) e Conselheiro Lafaiete (130 mil hab.)</strong> - cidades proximas com pool de talentos 20x maior que Jeceaba</li>
+          <li><strong>Semana 1:</strong> Cadastrar todas as 40 vagas no SINE de Congonhas, Ouro Branco e Conselheiro Lafaiete. Distribuir panfletos em comercios, igrejas e associacoes de bairro</li>
+          <li><strong>Semana 2:</strong> Oferecer <strong>transporte fretado</strong> como beneficio diferencial para candidatos das cidades vizinhas - custo estimado R$ 300-400/funcionario/mes, mas resolve o gargalo geografico</li>
+          <li><strong>Semana 2-3:</strong> Implementar programa de indicacao interna entre os funcionarios atuais da VALLOUREC (R$ 200 por indicacao efetivada)</li>
+          <li><strong>Continuo:</strong> Investigar causas do turnover de 100% com entrevistas de desligamento. Avaliar se salario, condicoes de trabalho ou gestao sao a causa raiz</li>
+        </ul>
+        <p style="font-size: 12px; color: #1e8449; font-weight: 600; margin-top: 10px;">Meta: preencher 25-30 vagas em 30 dias com candidatos de cidades vizinhas + programa de retencao para reduzir substituicoes</p>
+      </div>
+    </div>
+
+    <!-- BELO HORIZONTE -->
+    <div class="strategy-card" style="border-left: 4px solid #e74c3c;">
+      <h4>
+        <span class="icon" style="background: #fde8e8; color: #e74c3c;">&#9888;</span>
+        Belo Horizonte (MG) - 22 vagas <span class="action-priority urgent">CRITICO</span>
+      </h4>
+      <div class="metric-grid grid-4">
+        <div class="metric-card">
+          <div class="value danger" style="font-size: 22px;">22</div>
+          <div class="metric-label">Vagas Totais</div>
+        </div>
+        <div class="metric-card">
+          <div class="value warning" style="font-size: 22px;">19 dias</div>
+          <div class="metric-label">Media em Aberto</div>
+        </div>
+        <div class="metric-card">
+          <div class="value danger" style="font-size: 22px;">12/22</div>
+          <div class="metric-label">Fora do SLA (55%)</div>
+        </div>
+        <div class="metric-card">
+          <div class="value" style="font-size: 22px;">86%</div>
+          <div class="metric-label">Substituicao</div>
+        </div>
+      </div>
+
+      <div style="background: #fdf2f2; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Dados do Problema:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li><strong>Clientes:</strong> VALLOUREC Barreiro (Limpeza e Areas Verdes)</li>
+          <li><strong>Empresas:</strong> OPUS Servicos Especializados + OPUS Manutencao</li>
+          <li><strong>Departamento:</strong> 100% FACILITIES</li>
+          <li><strong>Cargos:</strong> Auxiliar de Servicos Gerais (7), Auxiliar de Rocada (2), Higienizador (2), Artifice (2), Almoxarifado (1), Encarregado de Limpeza (1), Operador de Motosserra (1), Supervisor de Limpeza (1), outros</li>
+          <li><strong>Contrato:</strong> 100% CLT - salarios de R$ 1.619 (auxiliar) a R$ 4.000 (supervisor)</li>
+          <li><strong>86% por substituicao (19 vagas):</strong> Maioria por saida de funcionarios, 3 por aumento de quadro - evidencia de turnover na operacao VALLOUREC</li>
+          <li><strong>4 vagas mais antigas com 47 dias de media</strong> - paradas ha mais de 1,5 mes, sendo 2 aguardando conclusao de ambientacao/PCMSO/PGR</li>
+          <li><strong>18 vagas mais recentes</strong> com media de 13 dias (lote novo da VALLOUREC Barreiro Limpeza)</li>
+        </ul>
+      </div>
+
+      <div style="background: #fff8e1; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Por que esta localidade e critica:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li>BH e a capital com <strong>2,7 milhoes de habitantes</strong> - nao deveria haver dificuldade de recrutamento para vagas operacionais</li>
+          <li>As 4 vagas mais antigas estao abertas ha 47 dias - o problema provavelmente e <strong>competitividade salarial</strong> ou <strong>condicoes de trabalho no cliente VALLOUREC</strong></li>
+          <li>86% por substituicao indica o mesmo padrao de turnover visto em Jeceaba - a operacao VALLOUREC como um todo precisa de atencao</li>
+          <li>2 vagas paradas por atraso nos processos de ambientacao, PCMSO e PGR - mesmo gargalo burocratico visto em Jeceaba</li>
+        </ul>
+      </div>
+
+      <div style="background: #e8f8f0; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Plano de Execucao Detalhado:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li><strong>Imediato:</strong> Publicar as 22 vagas em portais de emprego populares na RMBH: Catho, Indeed, BNE, Emprega Brasil, Infojobs</li>
+          <li><strong>Semana 1:</strong> Anuncios segmentados no Facebook/Instagram para publico na regiao do Barreiro (bairro onde fica a VALLOUREC) - raio de 15km</li>
+          <li><strong>Semana 1:</strong> Divulgar nos grupos de WhatsApp de emprego de BH e regiao metropolitana (Contagem, Betim, Ibirite)</li>
+          <li><strong>Semana 1-2:</strong> Parceria com SINE BH e SINE Contagem para captacao imediata de candidatos para funcoes de limpeza e manutencao</li>
+          <li><strong>Semana 2:</strong> Pesquisa salarial rapida: comparar salarios ofertados com pisos da categoria e concorrentes (empreiteiras de limpeza na RMBH)</li>
+          <li><strong>Semana 2:</strong> Destravar as 2 vagas paradas agilizando ambientacao, PCMSO e PGR com o departamento de seguranca e medicina do trabalho</li>
+        </ul>
+        <p style="font-size: 12px; color: #1e8449; font-weight: 600; margin-top: 10px;">Meta: preencher 15-18 vagas em 3 semanas - BH tem pool de talentos amplo, so falta divulgacao e competitividade</p>
+      </div>
+    </div>
+
+    <!-- LAGOA SANTA -->
+    <div class="strategy-card" style="border-left: 4px solid #f39c12;">
+      <h4>
+        <span class="icon" style="background: #fef3e2; color: #f39c12;">&#9888;</span>
+        Lagoa Santa (MG) - 16 vagas <span class="action-priority high">ALTA</span>
+      </h4>
+      <div class="metric-grid grid-4">
+        <div class="metric-card">
+          <div class="value" style="font-size: 22px;">16</div>
+          <div class="metric-label">Vagas Totais</div>
+        </div>
+        <div class="metric-card">
+          <div class="value success" style="font-size: 22px;">9 dias</div>
+          <div class="metric-label">Media em Aberto</div>
+        </div>
+        <div class="metric-card">
+          <div class="value warning" style="font-size: 22px;">7/16</div>
+          <div class="metric-label">Fora do SLA (44%)</div>
+        </div>
+        <div class="metric-card">
+          <div class="value success" style="font-size: 22px;">100%</div>
+          <div class="metric-label">Aumento de Quadro</div>
+        </div>
+      </div>
+
+      <div style="background: #fdf2f2; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Dados do Problema:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li><strong>Clientes:</strong> LOCALIZA Barreiro e LOCALIZA Confins (setor automotivo)</li>
+          <li><strong>Empresa:</strong> OPUS Logistica</li>
+          <li><strong>Departamento:</strong> 100% MOBILIDADE - operacao de veiculos</li>
+          <li><strong>Cargos:</strong> Operador de Veiculo I (9 vagas intermitentes), Operador de Veiculos (6 CLT + 1 intermitente)</li>
+          <li><strong>Contrato:</strong> 63% intermitente, 37% CLT - salario medio R$ 1.353/mes</li>
+          <li><strong>100% aumento de quadro:</strong> Sao vagas novas, nao substituicoes - a LOCALIZA esta expandindo operacao</li>
+          <li><strong>16 produtivas:</strong> Todas geram faturamento direto - impacto financeiro de ~R$ 56.000/mes (16 x ~R$ 3.500 de faturamento medio por colaborador intermitente)</li>
+          <li><strong>15 em recrutamento, 1 em DP:</strong> Pipeline fluindo, mas volume alto exige acao rapida</li>
+        </ul>
+      </div>
+
+      <div style="background: #fff8e1; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Por que precisamos agir rapido:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li>100% aumento de quadro = LOCALIZA esta crescendo e confiando na OPUS. Atrasar pode fazer o cliente buscar outro fornecedor</li>
+          <li>Media de 9 dias e relativamente boa, mas com 44% fora do SLA, ha risco de deterioracao se nao acelerarmos</li>
+          <li>Todas as 16 vagas sao produtivas - cada dia de atraso e R$ 1.590 de faturamento perdido (R$ 47.700/30 dias)</li>
+          <li>Lagoa Santa tem ~60 mil habitantes - boa base de candidatos mas competicao com empresas do Aeroporto de Confins</li>
+        </ul>
+      </div>
+
+      <div style="background: #e8f8f0; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Plano de Execucao Detalhado:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li><strong>Imediato:</strong> Para a vaga em DP - processar admissao em ate 48h (ja tem candidato selecionado)</li>
+          <li><strong>Semana 1:</strong> Requisito principal e CNH B - focar divulgacao em autoescolas, cooperativas de motoristas e grupos de aplicativo (99, Uber) em Lagoa Santa, Vespasiano e Santa Luzia</li>
+          <li><strong>Semana 1:</strong> Anuncio no Facebook/Instagram segmentado: "Vaga para motorista/operador de veiculo - Lagoa Santa/Confins" - raio de 25km</li>
+          <li><strong>Semana 1-2:</strong> Parceria com SENAI e escolas de formacao de motoristas profissionais na RMBH</li>
+          <li><strong>Semana 2:</strong> Programa de indicacao entre operadores atuais da LOCALIZA - motoristas conhecem outros motoristas</li>
+          <li><strong>Diferencial:</strong> Para intermitentes, comunicar claramente a carga horaria minima garantida para atrair candidatos (intermitente sem previsibilidade afasta candidatos)</li>
+        </ul>
+        <p style="font-size: 12px; color: #1e8449; font-weight: 600; margin-top: 10px;">Meta: preencher 12-16 vagas em 2-3 semanas - perfil de motorista tem alta oferta na RMBH</p>
+      </div>
+    </div>
+
+    <!-- CURITIBA -->
+    <div class="strategy-card" style="border-left: 4px solid #3498db;">
+      <h4>
+        <span class="icon" style="background: #e8f0fe; color: #3498db;">&#9679;</span>
+        Curitiba (PR) - 11 vagas <span class="action-priority high">ALTA</span>
+      </h4>
+      <div class="metric-grid grid-4">
+        <div class="metric-card">
+          <div class="value" style="font-size: 22px;">11</div>
+          <div class="metric-label">Vagas Totais</div>
+        </div>
+        <div class="metric-card">
+          <div class="value success" style="font-size: 22px;">4 dias</div>
+          <div class="metric-label">Media em Aberto</div>
+        </div>
+        <div class="metric-card">
+          <div class="value success" style="font-size: 22px;">1/11</div>
+          <div class="metric-label">Fora do SLA (9%)</div>
+        </div>
+        <div class="metric-card">
+          <div class="value" style="font-size: 22px;">9</div>
+          <div class="metric-label">Ja Aprovadas</div>
+        </div>
+      </div>
+
+      <div style="background: #fdf2f2; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Dados do Problema:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li><strong>Clientes:</strong> BOSCH (8 vagas), ALLOS Shopping Curitiba (1), CHRIS CINTOS (1), PJ (1)</li>
+          <li><strong>Empresas:</strong> OPUS Consultoria + OPUS Manutencao</li>
+          <li><strong>Departamentos:</strong> Industrial (8 BOSCH), Manutencao (1), Administrativo (1)</li>
+          <li><strong>Cargos:</strong> Operador Multifuncional (8 vagas CLT na BOSCH - R$ 1.733/mes), Lider de Producao (1 CLT - R$ 2.365), Bombeiro Hidraulico (1 intermitente - R$ 2.851), Orcamentista II (1 PJ - R$ 14.000)</li>
+          <li><strong>9 vagas ja aprovadas:</strong> Prontas para recrutamento imediato - sao vagas novas da BOSCH</li>
+          <li><strong>9 produtivas:</strong> Gerando impacto financeiro de ~R$ 34.300/mes</li>
+        </ul>
+      </div>
+
+      <div style="background: #fff8e1; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Por que e uma oportunidade rapida:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li>9 vagas ja aprovadas = caminho livre para recrutar. Nao ha gargalo de aprovacao</li>
+          <li>Media de apenas 4 dias em aberto e 91% dentro do SLA - a situacao esta boa, mas precisa de acao rapida para nao deteriorar</li>
+          <li>BOSCH e uma marca forte - usar o nome do cliente (se permitido) atrai candidatos pela reputacao</li>
+          <li>Curitiba tem 1,9 milhao de habitantes com forte base industrial - perfil de Operador Multifuncional e abundante</li>
+          <li>A vaga PJ de R$ 14.000 (Orcamentista II) exige abordagem diferente - hunting direto no LinkedIn</li>
+        </ul>
+      </div>
+
+      <div style="background: #e8f8f0; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Plano de Execucao Detalhado:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li><strong>Imediato:</strong> Iniciar recrutamento ativo para as 9 vagas aprovadas - publicar em Catho, Indeed, BNE Curitiba</li>
+          <li><strong>Semana 1:</strong> Para as 8 vagas de Operador Multifuncional BOSCH: parceria com SENAI CIC (Cidade Industrial de Curitiba) e FIEP-PR para captacao de alunos e egressos de cursos industriais</li>
+          <li><strong>Semana 1:</strong> Anuncio segmentado: "Vaga Operador de Producao - Regiao CIC/Curitiba" em Facebook e grupos de emprego do Parana</li>
+          <li><strong>Semana 1-2:</strong> Para o Orcamentista PJ (R$ 14k): hunting direto no LinkedIn com filtro por Curitiba + experiencia em orcamentos industriais</li>
+          <li><strong>Semana 2:</strong> Programa de indicacao entre funcionarios atuais da operacao BOSCH</li>
+        </ul>
+        <p style="font-size: 12px; color: #1e8449; font-weight: 600; margin-top: 10px;">Meta: preencher 8-11 vagas em 2 semanas - perfil industrial abundante em Curitiba + vagas ja aprovadas</p>
+      </div>
+    </div>
+
+    <!-- CUIABA -->
+    <div class="strategy-card" style="border-left: 4px solid #f39c12;">
+      <h4>
+        <span class="icon" style="background: #fef3e2; color: #f39c12;">&#9888;</span>
+        Cuiaba (MT) - 10 vagas <span class="action-priority high">ALTA</span>
+      </h4>
+      <div class="metric-grid grid-4">
+        <div class="metric-card">
+          <div class="value" style="font-size: 22px;">10</div>
+          <div class="metric-label">Vagas Totais</div>
+        </div>
+        <div class="metric-card">
+          <div class="value danger" style="font-size: 22px;">32 dias</div>
+          <div class="metric-label">Media em Aberto</div>
+        </div>
+        <div class="metric-card">
+          <div class="value danger" style="font-size: 22px;">10/10</div>
+          <div class="metric-label">Fora do SLA (100%)</div>
+        </div>
+        <div class="metric-card">
+          <div class="value success" style="font-size: 22px;">100%</div>
+          <div class="metric-label">Aumento de Quadro</div>
+        </div>
+      </div>
+
+      <div style="background: #fdf2f2; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Dados do Problema:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li><strong>Cliente:</strong> LOCALIZA Cuiaba (setor automotivo)</li>
+          <li><strong>Empresa:</strong> OPUS Logistica</li>
+          <li><strong>Departamento:</strong> 100% MOBILIDADE</li>
+          <li><strong>Cargo unico:</strong> Operador de Veiculos - 10 vagas intermitentes, salario medio R$ 1.214/mes (R$ 6,90/hora)</li>
+          <li><strong>100% aumento de quadro:</strong> LOCALIZA expandindo operacao em Cuiaba</li>
+          <li><strong>100% fora do SLA:</strong> TODAS as 10 vagas estao atrasadas - 32 dias sem nenhum preenchimento</li>
+          <li><strong>100% em recrutamento:</strong> Nenhuma vaga avancou no pipeline em 32 dias - sinal de dificuldade seria de captacao</li>
+        </ul>
+      </div>
+
+      <div style="background: #fff8e1; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Por que esta estagnado:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li><strong>Salario abaixo do mercado:</strong> R$ 6,90/hora (R$ 1.214/mes) para Operador de Veiculos em Cuiaba e baixo. O salario minimo regional e de R$ 1.412, e motoristas de app ganham mais com flexibilidade</li>
+          <li><strong>Contrato intermitente:</strong> Falta de previsibilidade de renda afasta candidatos em Cuiaba, onde o custo de vida e relativamente alto para o Centro-Oeste</li>
+          <li>32 dias com 0% de avanco = a estrategia atual <strong>nao esta funcionando</strong>. Continuar fazendo o mesmo nao vai gerar resultados</li>
+          <li>A OPUS nao tem presenca forte em Cuiaba - possivel falta de rede de contatos e canais de divulgacao locais</li>
+        </ul>
+      </div>
+
+      <div style="background: #e8f8f0; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Plano de Execucao Detalhado:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li><strong>Imediato:</strong> Revisar salario com a gerencia - R$ 6,90/hora nao e competitivo em Cuiaba. Propor aumento para pelo menos R$ 8,50/hora (R$ 1.496/mes)</li>
+          <li><strong>Imediato:</strong> Se possivel, converter de intermitente para CLT com jornada definida - candidatos em Cuiaba preferem estabilidade</li>
+          <li><strong>Semana 1:</strong> Contratar agencia de emprego temporario local em Cuiaba para captacao emergencial - a OPUS nao tem presenca local</li>
+          <li><strong>Semana 1:</strong> Publicar vagas no SINE Cuiaba, Emprega MT, e grupos de WhatsApp de emprego de Cuiaba e Varzea Grande</li>
+          <li><strong>Semana 1-2:</strong> Anuncio no Facebook segmentado para motoristas na regiao de Cuiaba: "Vaga para motorista com CNH B - salario + beneficios"</li>
+          <li><strong>Semana 2:</strong> Parceria com SENAI MT e autoescolas da regiao para captacao de motoristas recem-formados</li>
+          <li><strong>Semana 3:</strong> Se necessario, organizar feira de emprego presencial em Cuiaba em parceria com SINE/MT</li>
+        </ul>
+        <p style="font-size: 12px; color: #1e8449; font-weight: 600; margin-top: 10px;">Meta: preencher 6-8 vagas em 4 semanas (apos ajuste salarial) - sem revisao salarial, a meta cai para 2-3 vagas</p>
+      </div>
+    </div>
+
+    <!-- SAO PAULO -->
+    <div class="strategy-card" style="border-left: 4px solid #f39c12;">
+      <h4>
+        <span class="icon" style="background: #fef3e2; color: #f39c12;">&#9679;</span>
+        Sao Paulo (SP) - 10 vagas <span class="action-priority high">ALTA</span>
+      </h4>
+      <div class="metric-grid grid-4">
+        <div class="metric-card">
+          <div class="value" style="font-size: 22px;">10</div>
+          <div class="metric-label">Vagas Totais</div>
+        </div>
+        <div class="metric-card">
+          <div class="value warning" style="font-size: 22px;">18 dias</div>
+          <div class="metric-label">Media em Aberto</div>
+        </div>
+        <div class="metric-card">
+          <div class="value warning" style="font-size: 22px;">5/10</div>
+          <div class="metric-label">Fora do SLA (50%)</div>
+        </div>
+        <div class="metric-card">
+          <div class="value" style="font-size: 22px;">9 prod.</div>
+          <div class="metric-label">Produtivas (90%)</div>
+        </div>
+      </div>
+
+      <div style="background: #fdf2f2; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Dados do Problema:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li><strong>Clientes:</strong> LOCALIZA Cambuci, LOCALIZA Morumbi, LOCALIZA Raposo, LOCALIZA Xingu, PROTEGE</li>
+          <li><strong>Empresas:</strong> OPUS Logistica + OPUS Consultoria</li>
+          <li><strong>Departamentos:</strong> Mobilidade (9 vagas) + Engenharia (1 vaga PJ)</li>
+          <li><strong>Cargos:</strong> Operador de Veiculos (9 vagas intermitentes - R$ 1.544/mes) + Analista Cloud PL (1 PJ - R$ 14.000)</li>
+          <li><strong>9 produtivas:</strong> Impacto financeiro de ~R$ 30.600/mes em faturamento perdido</li>
+          <li><strong>8 em recrutamento, 2 em DP:</strong> 2 vagas ja tem candidato selecionado - destravar admissao</li>
+          <li><strong>Misto:</strong> 5 por substituicao + 5 por aumento de quadro</li>
+        </ul>
+      </div>
+
+      <div style="background: #fff8e1; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Por que requer atencao:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li>SP e o maior mercado do pais (12 milhoes de habitantes) - dificuldade de recrutamento aqui indica <strong>problema de atratividade da proposta</strong>, nao falta de candidatos</li>
+          <li>R$ 1.544/mes para Operador de Veiculos intermitente em Sao Paulo e muito baixo - motoristas de app ganham R$ 3-5K com flexibilidade</li>
+          <li>O Analista Cloud PL (R$ 14.000 PJ) exige abordagem completamente diferente - hunting via LinkedIn e plataformas de TI</li>
+          <li>2 vagas em DP com candidatos ja selecionados - destravar imediatamente para nao perder candidatos</li>
+        </ul>
+      </div>
+
+      <div style="background: #e8f8f0; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Plano de Execucao Detalhado:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li><strong>Imediato:</strong> Processar as 2 admissoes em DP em ate 48h - candidatos ja selecionados nao podem esperar em SP (mercado quente)</li>
+          <li><strong>Semana 1:</strong> Para Operadores de Veiculos LOCALIZA: anuncios em Indeed SP, Catho, grupos de WhatsApp de motoristas, e parceria com cooperativas de transporte</li>
+          <li><strong>Semana 1:</strong> Destacar beneficios alem do salario: estabilidade vs app, vale-alimentacao, vale-transporte, plano de saude</li>
+          <li><strong>Semana 1:</strong> Para Analista Cloud PL: publicar no LinkedIn, GeekHunter, Gupy, Stack Overflow Jobs com tag de trabalho remoto (se aplicavel)</li>
+          <li><strong>Semana 2:</strong> Distribuir divulgacao nas unidades LOCALIZA de SP (Cambuci, Morumbi, Raposo, Xingu) para captar indicacoes de funcionarios atuais</li>
+        </ul>
+        <p style="font-size: 12px; color: #1e8449; font-weight: 600; margin-top: 10px;">Meta: preencher 7-9 vagas em 3 semanas - 2 imediatas (DP) + 5-7 via recrutamento ativo</p>
+      </div>
+    </div>
+
+    <!-- GOIANIA -->
+    <div class="strategy-card" style="border-left: 4px solid #e74c3c;">
+      <h4>
+        <span class="icon" style="background: #fde8e8; color: #e74c3c;">&#9888;</span>
+        Goiania (GO) - 7 vagas <span class="action-priority urgent">CRITICO</span>
+      </h4>
+      <div class="metric-grid grid-4">
+        <div class="metric-card">
+          <div class="value" style="font-size: 22px;">7</div>
+          <div class="metric-label">Vagas Totais</div>
+        </div>
+        <div class="metric-card">
+          <div class="value danger" style="font-size: 22px;">40 dias</div>
+          <div class="metric-label">Media em Aberto</div>
+        </div>
+        <div class="metric-card">
+          <div class="value danger" style="font-size: 22px;">7/7</div>
+          <div class="metric-label">Fora do SLA (100%)</div>
+        </div>
+        <div class="metric-card">
+          <div class="value" style="font-size: 22px;">100%</div>
+          <div class="metric-label">Intermitente</div>
+        </div>
+      </div>
+
+      <div style="background: #fdf2f2; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Dados do Problema:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li><strong>Clientes:</strong> ALLOS Goiania Shopping + SYN Shopping Cerrado</li>
+          <li><strong>Empresa:</strong> OPUS Manutencao</li>
+          <li><strong>Departamento:</strong> 100% MANUTENCAO - perfil tecnico especializado</li>
+          <li><strong>Cargos tecnicos:</strong> Oficial de Manutencao (2 vagas - R$ 2.943/mes), Eletricista (2 vagas - R$ 3.360/mes), Bombeiro Hidraulico (1 vaga - R$ 6.514/mes), Artifice Civil (1 vaga - R$ 4.104/mes), Mecanico de Manutencao Predial (1 vaga - R$ 3.455/mes)</li>
+          <li><strong>100% intermitente, 100% aumento de quadro, 100% fora do SLA, 100% em recrutamento</strong> - situacao totalmente estagnada</li>
+          <li><strong>Salarios bons:</strong> Media de R$ 3.870/mes - nao e problema salarial</li>
+        </ul>
+      </div>
+
+      <div style="background: #fff8e1; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Por que esta estagnado ha 40 dias:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li>Perfil tecnico especializado (eletricista, bombeiro hidraulico, artifice civil) tem <strong>oferta limitada no mercado de Goiania</strong></li>
+          <li>O contrato <strong>intermitente</strong> e o principal problema: tecnicos qualificados preferem CLT com estabilidade. Um eletricista com R$ 3.360 intermitente nao compete com R$ 2.500 CLT (com beneficios)</li>
+          <li>0% de avanco em 40 dias = a estrategia de recrutamento para perfil tecnico intermitente em Goiania <strong>precisa mudar completamente</strong></li>
+          <li>Shopping centers em Goiania competem por manutencao com grandes empresas: Andrade Gutierrez, Engeform, Engemon</li>
+        </ul>
+      </div>
+
+      <div style="background: #e8f8f0; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Plano de Execucao Detalhado:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li><strong>Imediato:</strong> Discutir com gerencia a possibilidade de converter contrato de intermitente para CLT - e a unica forma de atrair tecnicos qualificados em Goiania</li>
+          <li><strong>Semana 1:</strong> Parceria com SENAI GO (Centro de Formacao Profissional de Goiania) para captacao de eletricistas e bombeiros hidraulicos recem-formados</li>
+          <li><strong>Semana 1:</strong> Publicar vagas em plataformas especializadas para manutencao: LinkedIn (com filtro tecnico), Vagas.com, Portal da Manutencao</li>
+          <li><strong>Semana 1-2:</strong> Hunting ativo: buscar tecnicos que trabalham em shoppings concorrentes (Flamboyant, Passeio das Aguas) e oferecer salario competitivo</li>
+          <li><strong>Semana 2:</strong> Contatar escolas tecnicas e CEFET de Goiania para egressos de cursos de eletrica, hidraulica e manutencao predial</li>
+          <li><strong>Semana 3:</strong> Se conversao para CLT nao for possivel, garantir carga horaria minima de 120h/mes para tornar o intermitente mais atrativo</li>
+        </ul>
+        <p style="font-size: 12px; color: #1e8449; font-weight: 600; margin-top: 10px;">Meta: preencher 4-5 vagas em 4-6 semanas (perfil tecnico exige mais tempo) - conversao para CLT acelera significativamente</p>
+      </div>
+    </div>
+
+    <!-- SBC -->
+    <div class="strategy-card" style="border-left: 4px solid #f39c12;">
+      <h4>
+        <span class="icon" style="background: #fef3e2; color: #f39c12;">&#9679;</span>
+        S. Bernardo do Campo (SP) - 6 vagas <span class="action-priority high">ALTA</span>
+      </h4>
+      <div class="metric-grid grid-4">
+        <div class="metric-card">
+          <div class="value" style="font-size: 22px;">6</div>
+          <div class="metric-label">Vagas Totais</div>
+        </div>
+        <div class="metric-card">
+          <div class="value warning" style="font-size: 22px;">25 dias</div>
+          <div class="metric-label">Media em Aberto</div>
+        </div>
+        <div class="metric-card">
+          <div class="value warning" style="font-size: 22px;">4/6</div>
+          <div class="metric-label">Fora do SLA (67%)</div>
+        </div>
+        <div class="metric-card">
+          <div class="value" style="font-size: 22px;">2 em DP</div>
+          <div class="metric-label">Aguardando Admissao</div>
+        </div>
+      </div>
+
+      <div style="background: #fdf2f2; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Dados do Problema:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li><strong>Clientes:</strong> ALLOS Shopping Metropole + LOCALIZA</li>
+          <li><strong>Empresas:</strong> OPUS Logistica + OPUS Manutencao</li>
+          <li><strong>Departamentos:</strong> Manutencao (4 vagas) + Mobilidade (2 vagas)</li>
+          <li><strong>Contratos:</strong> 4 intermitentes + 2 CLT</li>
+          <li><strong>100% aumento de quadro, 1 reprovada:</strong> 1 vaga de manutencao teve candidato reprovado - reprocessar</li>
+          <li><strong>2 vagas em DP:</strong> Ja tem candidatos selecionados - destravar admissao imediata</li>
+        </ul>
+      </div>
+
+      <div style="background: #e8f8f0; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Plano de Execucao:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li><strong>Imediato:</strong> Processar as 2 admissoes em DP em ate 48h</li>
+          <li><strong>Imediato:</strong> Reavaliar a vaga reprovada - revisar perfil do candidato ou buscar novo</li>
+          <li><strong>Semana 1:</strong> Para vagas de manutencao: SENAI ABC (Sao Bernardo tem polo industrial forte com SENAI renomado)</li>
+          <li><strong>Semana 1:</strong> Para Mobilidade: divulgacao em grupos de emprego do ABC Paulista</li>
+          <li><strong>Semana 2:</strong> SBC tem 850 mil habitantes e forte polo industrial - parceria com sindicatos de metalurgicos e manutencao</li>
+        </ul>
+        <p style="font-size: 12px; color: #1e8449; font-weight: 600; margin-top: 10px;">Meta: preencher 5-6 vagas em 2-3 semanas - 2 imediatas (DP) + 3-4 via recrutamento no ABC</p>
+      </div>
+    </div>
+
+    <!-- ARARAQUARA -->
+    <div class="strategy-card" style="border-left: 4px solid #f39c12;">
+      <h4>
+        <span class="icon" style="background: #fef3e2; color: #f39c12;">&#9679;</span>
+        Araraquara (SP) - 4 vagas <span class="action-priority high">ALTA</span>
+      </h4>
+      <div class="metric-grid grid-4">
+        <div class="metric-card">
+          <div class="value" style="font-size: 22px;">4</div>
+          <div class="metric-label">Vagas Totais</div>
+        </div>
+        <div class="metric-card">
+          <div class="value danger" style="font-size: 22px;">32 dias</div>
+          <div class="metric-label">Media em Aberto</div>
+        </div>
+        <div class="metric-card">
+          <div class="value danger" style="font-size: 22px;">4/4</div>
+          <div class="metric-label">Fora do SLA (100%)</div>
+        </div>
+        <div class="metric-card">
+          <div class="value" style="font-size: 22px;">100%</div>
+          <div class="metric-label">Intermitente</div>
+        </div>
+      </div>
+
+      <div style="background: #fdf2f2; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Dados do Problema:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li><strong>Cliente:</strong> LOCALIZA Araraquara</li>
+          <li><strong>Empresa:</strong> OPUS Logistica | <strong>Departamento:</strong> MOBILIDADE</li>
+          <li><strong>Cargo:</strong> Operador de Veiculos (intermitente) - todas as 4 vagas em recrutamento ha 32 dias</li>
+          <li><strong>Misto:</strong> 1 substituicao + 3 aumento de quadro | 1 produtiva + 3 improdutivas</li>
+        </ul>
+      </div>
+
+      <div style="background: #fff8e1; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Por que esta parado:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li>Araraquara (240 mil hab.) e uma cidade de medio porte no interior de SP - o mercado para motoristas e competitivo com usinas de cana e logistica agro</li>
+          <li>Contrato intermitente sem garantia de jornada nao compete com vagas CLT nas usinas e transportadoras da regiao</li>
+          <li>32 dias com 100% fora do SLA - mesmo problema de Cuiaba e Goiania: intermitente nao atrai</li>
+        </ul>
+      </div>
+
+      <div style="background: #e8f8f0; border-radius: 8px; padding: 16px; margin: 16px 0;">
+        <p style="font-size: 13px; color: #333; margin-bottom: 8px;"><strong>Plano de Execucao:</strong></p>
+        <ul style="font-size: 13px; color: #555; padding-left: 18px; margin: 0;">
+          <li><strong>Semana 1:</strong> Contratar agencia de emprego local em Araraquara (ex: RH Brasil, Manpower local) para captacao rapida</li>
+          <li><strong>Semana 1:</strong> Publicar vagas no SINE Araraquara e grupos de emprego regionais (WhatsApp + Facebook)</li>
+          <li><strong>Semana 1-2:</strong> Divulgar nas cidades vizinhas: Sao Carlos (260 mil hab.), Ribeirao Preto (720 mil hab.) - ampliar raio de busca</li>
+          <li><strong>Semana 2:</strong> Negociar com gerencia garantia de carga horaria minima de 120h/mes para intermitentes</li>
+        </ul>
+        <p style="font-size: 12px; color: #1e8449; font-weight: 600; margin-top: 10px;">Meta: preencher 3-4 vagas em 3 semanas com ampliacao de raio de busca</p>
+      </div>
+    </div>
+
+    <div class="alert-box" style="margin-top: 24px;">
+      <h4>Conclusao da Analise Geografica: Padrao Identificado</h4>
+      <p>As localidades com maior dificuldade (Cuiaba 100% fora SLA, Goiania 100%, Araraquara 100%, Jeceaba 83%) compartilham um padrao comum: <strong>vagas intermitentes em cidades onde o contrato CLT e a norma do mercado</strong>. O contrato intermitente, embora flexivel para a empresa, gera inseguranca para o candidato e e o principal fator de rejeicao. <strong>Recomendacao estrategica: revisar a politica de contratacao intermitente para localidades com dificuldade cronica de preenchimento.</strong></p>
+    </div>
+
+    <div class="alert-box success">
+      <h4>Oportunidades Rapidas (Quick Wins Geograficos)</h4>
+      <p>
+        <strong>Piraquara-PR (6 vagas, 2 dias, 0% fora SLA):</strong> 6 vagas ja aprovadas para LEAL Embalagens - iniciar recrutamento imediato. 
+        <strong>Curitiba (11 vagas, 4 dias, 9% fora SLA):</strong> 9 vagas aprovadas BOSCH prontas para recrutamento. 
+        <strong>Jacutinga-MG (5 vagas, 8 dias):</strong> Industrial para OPUS Consultoria, prazo ainda saudavel. 
+        Essas 3 localidades representam <strong>22 vagas que podem ser fechadas em 2 semanas</strong> com acao imediata.
+      </p>
+    </div>
+  </div>
+
+  <!-- SECAO 5 - DEPARTAMENTOS -->
+  <div class="section page-break" id="departamentos">
+    <div class="section-header">
+      <div class="section-number">5</div>
+      <div>
+        <div class="section-title">Analise por Departamento e Tipo de Vaga</div>
+        <div class="section-subtitle">Entendendo a demanda por area de atuacao</div>
+      </div>
+    </div>
+
+    <div class="chart-bar-container">
+      <div class="chart-bar-item">
+        <div class="chart-bar-label">MOBILIDADE</div>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 100%; background: linear-gradient(90deg, #1e3a5f, #2d5a8e);">118 vagas</div></div>
+        <div class="chart-bar-value">118</div>
+      </div>
+      <div class="chart-bar-item">
+        <div class="chart-bar-label">FACILITIES</div>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 70%; background: linear-gradient(90deg, #e74c3c, #c0392b);">83 vagas</div></div>
+        <div class="chart-bar-value" style="color: #e74c3c">83</div>
+      </div>
+      <div class="chart-bar-item">
+        <div class="chart-bar-label">MANUTENCAO</div>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 15.3%; background: linear-gradient(90deg, #f39c12, #e67e22);">18 vagas</div></div>
+        <div class="chart-bar-value">18</div>
+      </div>
+      <div class="chart-bar-item">
+        <div class="chart-bar-label">INDUSTRIAL</div>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 18.6%; background: #3498db;">22 vagas</div></div>
+        <div class="chart-bar-value">22</div>
+      </div>
+      <div class="chart-bar-item">
+        <div class="chart-bar-label">ENGENHARIA</div>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 2.4%; background: #9b59b6;">2 vagas</div></div>
+        <div class="chart-bar-value">2</div>
+      </div>
+      <div class="chart-bar-item">
+        <div class="chart-bar-label">ADMINISTRATIVO</div>
+        <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 1.2%; background: #27ae60;">1 vaga</div></div>
+        <div class="chart-bar-value">1</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3 style="font-size: 18px; margin-bottom: 16px; font-weight: 700;">Tipo de Vaga</h3>
+        <div class="metric-card" style="text-align: left;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+            <span><strong>Improdutiva</strong> (custos internos)</span>
+            <span class="badge badge-orange">108 (44%)</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill orange" style="width: 44%"></div></div>
+          <p style="font-size: 12px; color: #888; margin-top: 6px;">Vagas que geram custo sem faturamento direto ao cliente</p>
+          <div style="display: flex; justify-content: space-between; margin-top: 16px; margin-bottom: 12px;">
+            <span><strong>Produtiva</strong> (gera receita)</span>
+            <span class="badge badge-green">137 (56%)</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill green" style="width: 56%"></div></div>
+          <p style="font-size: 12px; color: #888; margin-top: 6px;">Vagas que geram faturamento direto quando preenchidas</p>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size: 18px; margin-bottom: 16px; font-weight: 700;">Perfil de Genero</h3>
+        <div class="metric-card" style="text-align: left;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+            <span><strong>Indiferente</strong></span>
+            <span class="badge badge-blue">119 (58%)</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill blue" style="width: 58%"></div></div>
+          <div style="display: flex; justify-content: space-between; margin-top: 16px; margin-bottom: 12px;">
+            <span><strong>Masculino</strong></span>
+            <span class="badge badge-gray">66 (32%)</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 32%; background: #95a5a6;"></div></div>
+          <div style="display: flex; justify-content: space-between; margin-top: 16px; margin-bottom: 12px;">
+            <span><strong>Feminino</strong></span>
+            <span class="badge badge-green">20 (10%)</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill green" style="width: 10%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert-box warning">
+      <h4>80% das vagas sao operacionais (Mobilidade + Facilities)</h4>
+      <p>O perfil predominante e de vagas operacionais de baixa/media qualificacao. Isso permite usar estrategias de recrutamento em massa, feiroes de emprego, parcerias com SINE, grupos de WhatsApp comunitarios e indicacoes internas. O investimento em anuncios no LinkedIn nao e eficiente para esse publico - focar em canais populares.</p>
+    </div>
+  </div>
+
+  <!-- SECAO 6 - GARGALOS -->
+  <div class="section page-break" id="gargalos">
+    <div class="section-header">
+      <div class="section-number">6</div>
+      <div>
+        <div class="section-title">Analise de Gargalos</div>
+        <div class="section-subtitle">Onde o processo de recrutamento esta travando</div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 18px; margin: 20px 0 16px; font-weight: 700;">Pipeline de Recrutamento - Pontos de Estrangulamento</h3>
+
+    <div class="pipeline-flow" style="display: flex; gap: 8px; margin: 24px 0; align-items: flex-end;">
+      <div style="flex: 1; text-align: center;">
+        <div style="background: #e8f0fe; border-radius: 8px; padding: 16px; height: 60px; display: flex; align-items: center; justify-content: center;">
+          <strong style="font-size: 14px;">Aprovada</strong>
+        </div>
+        <div style="font-size: 24px; font-weight: 800; color: #27ae60; margin-top: 8px;">18</div>
+        <div style="font-size: 11px; color: #888;">5 dias</div>
+      </div>
+      <div class="pipeline-arrow" style="font-size: 20px; color: #ccc;">&rarr;</div>
+      <div style="flex: 2; text-align: center;">
+        <div style="background: #fde8e8; border-radius: 8px; padding: 16px; min-height: 60px; display: flex; align-items: center; justify-content: center;">
+          <strong style="font-size: 16px; color: #c0392b;">Em Recrutamento</strong>
+        </div>
+        <div style="font-size: 24px; font-weight: 800; color: #e74c3c; margin-top: 8px;">148</div>
+        <div style="font-size: 11px; color: #888;">22 dias</div>
+      </div>
+      <div class="pipeline-arrow" style="font-size: 20px; color: #ccc;">&rarr;</div>
+      <div style="flex: 1; text-align: center;">
+        <div style="background: #fef3e2; border-radius: 8px; padding: 16px; min-height: 50px; display: flex; align-items: center; justify-content: center;">
+          <strong style="font-size: 13px; color: #d68910;">Cliente</strong>
+        </div>
+        <div style="font-size: 24px; font-weight: 800; color: #f39c12; margin-top: 8px;">14</div>
+        <div style="font-size: 11px; color: #888;">38 dias</div>
+      </div>
+      <div class="pipeline-arrow" style="font-size: 20px; color: #ccc;">&rarr;</div>
+      <div style="flex: 1; text-align: center;">
+        <div style="background: #e8f0fe; border-radius: 8px; padding: 16px; min-height: 45px; display: flex; align-items: center; justify-content: center;">
+          <strong style="font-size: 13px;">Em DP</strong>
+        </div>
+        <div style="font-size: 24px; font-weight: 800; margin-top: 8px;">13</div>
+        <div style="font-size: 11px; color: #888;">24 dias</div>
+      </div>
+      <div class="pipeline-arrow" style="font-size: 20px; color: #ccc;">&rarr;</div>
+      <div style="flex: 1; text-align: center;">
+        <div style="background: #e8f8f0; border-radius: 8px; padding: 16px; min-height: 40px; display: flex; align-items: center; justify-content: center;">
+          <strong style="font-size: 13px; color: #1e8449;">Admissao</strong>
+        </div>
+        <div style="font-size: 24px; font-weight: 800; color: #27ae60; margin-top: 8px;">3</div>
+        <div style="font-size: 11px; color: #888;">28 dias</div>
+      </div>
+    </div>
+
+    <div class="alert-box">
+      <h4>Gargalo #1: Fase de Recrutamento (148 vagas paradas)</h4>
+      <p>72% de todas as vagas em aberto estao na fase de recrutamento ativo. O volume e desproporcional em relacao as fases seguintes, indicando que o time de recrutamento esta sobrecarregado ou que as estrategias de atracao nao estao sendo efetivas.</p>
+    </div>
+
+    <div class="alert-box warning">
+      <h4>Gargalo #2: Processos de Ambientacao, PCMSO e PGR (vagas em DP paradas)</h4>
+      <p>Vagas paradas aguardando conclusao de processos burocraticos de seguranca do trabalho (ambientacao, PCMSO e PGR) por periodos prolongados. Recomendacao: criar fluxo acelerado de medicina do trabalho e seguranca com prazos definidos, escalonar para gestao apos 5 dias sem conclusao. Estabelecer parceria com clinica de medicina do trabalho para agilizar exames.</p>
+    </div>
+
+    <div class="alert-box">
+      <h4>Gargalo #3: Vagas Reprovadas sem Reprocessamento (9 vagas, 35 dias)</h4>
+      <p>9 vagas foram reprovadas mas permanecem em aberto ha 35 dias em media. Essas vagas precisam de decisao imediata: cancelar ou reabrir com perfil revisado. Mante-las abertas sem acao polui os indicadores e consome atencao do time.</p>
+    </div>
+
+    <h3 style="font-size: 18px; margin: 30px 0 16px; font-weight: 700;">Indicadores de Eficiencia</h3>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <div class="value danger">82</div>
+        <div class="metric-label">Vagas Fora do SLA</div>
+        <div class="progress-bar"><div class="progress-fill red" style="width: 33%"></div></div>
+        <p style="font-size: 11px; color: #888; margin-top: 4px;">33% do total</p>
+      </div>
+      <div class="metric-card">
+        <div class="value success">163</div>
+        <div class="metric-label">Vagas Dentro do SLA</div>
+        <div class="progress-bar"><div class="progress-fill green" style="width: 67%"></div></div>
+        <p style="font-size: 11px; color: #888; margin-top: 4px;">67% do total</p>
+      </div>
+      <div class="metric-card">
+        <div class="value warning">270</div>
+        <div class="metric-label">Fechadas no Historico</div>
+        <div class="progress-bar"><div class="progress-fill orange" style="width: 46%"></div></div>
+        <p style="font-size: 11px; color: #888; margin-top: 4px;">46% do total historico</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECAO 7 - ESTRATEGIAS -->
+  <div class="section page-break" id="estrategias">
+    <div class="section-header">
+      <div class="section-number">7</div>
+      <div>
+        <div class="section-title">Estrategias Recomendadas</div>
+        <div class="section-subtitle">Acoes baseadas em dados e melhores praticas de mercado 2025/2026</div>
+      </div>
+    </div>
+
+    <div class="strategy-card" style="border-left: 4px solid #e74c3c;">
+      <h4><span class="icon" style="background: #fde8e8; color: #e74c3c;">1</span> Mutiroes de Recrutamento Presencial <span class="action-priority urgent">URGENTE</span></h4>
+      <p style="font-size: 14px; color: #555; margin-bottom: 12px;">
+        <strong>Onde:</strong> Jeceaba (40 vagas), Belo Horizonte (22 vagas), Cuiaba (10 vagas), Curitiba (11 vagas)
+      </p>
+      <ul>
+        <li>Organizar feiroes de emprego em parceria com prefeituras e SINE locais em Jeceaba, Congonhas e Ouro Branco</li>
+        <li>Instalar tendas de recrutamento em terminais de onibus, pracas e locais de alto fluxo</li>
+        <li>Contratar entrevistas no local com selecao imediata (same-day hiring) para cargos operacionais</li>
+        <li>Distribuir panfletos em comercios, igrejas e associacoes de bairro em cidades menores</li>
+        <li>Fazer parcerias com CRAS e CREAS para captacao de publico em situacao de busca ativa</li>
+      </ul>
+      <p style="font-size: 13px; color: var(--accent); font-weight: 600; margin-top: 10px;">Impacto estimado: preenchimento de 30-40 vagas em 2 semanas</p>
+    </div>
+
+    <div class="strategy-card" style="border-left: 4px solid #e74c3c;">
+      <h4><span class="icon" style="background: #fde8e8; color: #e74c3c;">2</span> Programa de Indicacao Interna com Bonificacao <span class="action-priority urgent">URGENTE</span></h4>
+      <ul>
+        <li>Criar campanha "Indique e Ganhe" com bonificacao de R$ 200-500 por contratacao efetivada</li>
+        <li>Pagar em 2 parcelas: 50% na contratacao, 50% apos 90 dias (incentiva indicacoes de qualidade)</li>
+        <li>Comunicar via WhatsApp corporativo, quadros de aviso e liderancas de equipe</li>
+        <li>Funcionarios atuais conhecem o perfil ideal e tem rede de contatos no mesmo segmento</li>
+        <li>Benchmark de mercado: programas de indicacao geram 45% mais retencao em 12 meses</li>
+      </ul>
+      <p style="font-size: 13px; color: var(--accent); font-weight: 600; margin-top: 10px;">Impacto estimado: 20-30% das vagas podem ser preenchidas por indicacao</p>
+    </div>
+
+    <div class="strategy-card" style="border-left: 4px solid #f39c12;">
+      <h4><span class="icon" style="background: #fef3e2; color: #f39c12;">3</span> Recrutamento Digital Segmentado <span class="action-priority high">ALTA</span></h4>
+      <ul>
+        <li>Criar anuncios patrocinados no Facebook/Instagram segmentados por cidade (raio de 30km das unidades)</li>
+        <li>Publicar vagas em grupos de WhatsApp e Telegram de emprego regionais</li>
+        <li>Usar plataformas populares para operacional: BNE, Catho, Indeed, Emprega Brasil, Infojobs</li>
+        <li>Para vagas tecnicas de manutencao: LinkedIn + SENAI + escolas tecnicas locais</li>
+        <li>Criar landing page simples para candidatura via celular (formulario WhatsApp ou Google Forms)</li>
+        <li>Investir em anuncios no Google Ads para "vaga de emprego + [cidade]" nas 10 cidades prioritarias</li>
+      </ul>
+      <p style="font-size: 13px; color: #e67e22; font-weight: 600; margin-top: 10px;">Impacto estimado: aumento de 3x no volume de candidatos em 15 dias</p>
+    </div>
+
+    <div class="strategy-card" style="border-left: 4px solid #f39c12;">
+      <h4><span class="icon" style="background: #fef3e2; color: #f39c12;">4</span> Parcerias Estrategicas Institucionais <span class="action-priority high">ALTA</span></h4>
+      <ul>
+        <li><strong>SENAI/SENAC:</strong> Firmar convenios para recrutamento de alunos e egressos em MG, SP, GO e PR</li>
+        <li><strong>SINE/PAT:</strong> Cadastrar todas as vagas nos sistemas publicos de emprego de cada municipio</li>
+        <li><strong>Escolas tecnicas:</strong> Programa de primeiro emprego e estagios para manutencao e facilities</li>
+        <li><strong>Universidades:</strong> Para vagas administrativas e de engenharia da OPUS Consultoria</li>
+        <li><strong>Agencias de emprego temporario:</strong> Para vagas intermitentes de Mobilidade (maior volume)</li>
+        <li><strong>ONGs e instituicoes sociais:</strong> Captacao de mao de obra em programas de reinsercao</li>
+      </ul>
+      <p style="font-size: 13px; color: #e67e22; font-weight: 600; margin-top: 10px;">Impacto estimado: 15-25 vagas em 30 dias + pipeline continuo</p>
+    </div>
+
+    <div class="strategy-card" style="border-left: 4px solid #3498db;">
+      <h4><span class="icon" style="background: #e8f0fe; color: #3498db;">5</span> Destravar Gargalos Internos <span class="action-priority high">ALTA</span></h4>
+      <ul>
+        <li><strong>Vagas travadas em DP:</strong> Agilizar processos de ambientacao, PCMSO e PGR com equipe de seguranca e medicina do trabalho. Implementar SLA de 5 dias para conclusao desses processos</li>
+        <li><strong>13 vagas em "DP":</strong> Dimensionar equipe de DP. Meta: processar admissao em ate 3 dias uteis apos documentacao completa</li>
+        <li><strong>9 vagas "Reprovadas":</strong> Decisao imediata: cancelar, reabrir com novo perfil, ou renegociar com cliente. Prazo: 48h</li>
+        <li><strong>18 vagas "Aprovadas":</strong> Iniciar recrutamento ativo imediato - essas vagas ja tem sinal verde</li>
+        <li><strong>9 em DP na OPUS Logistica:</strong> Verificar se ha acumulo por falta de equipe no DP. Avaliar contratacao temporaria para destravar fila</li>
+      </ul>
+      <p style="font-size: 13px; color: #2874a6; font-weight: 600; margin-top: 10px;">Impacto estimado: movimentacao imediata de 54 vagas que ja tem candidato ou aprovacao</p>
+    </div>
+
+    <div class="strategy-card" style="border-left: 4px solid #3498db;">
+      <h4><span class="icon" style="background: #e8f0fe; color: #3498db;">6</span> Revisao de Competitividade Salarial <span class="action-priority medium">MEDIA</span></h4>
+      <ul>
+        <li>Vagas abertas ha mais de 30 dias (82 vagas): revisar se o salario esta competitivo com mercado local</li>
+        <li>Para Jeceaba: verificar se empresas concorrentes na regiao (Gerdau, Vallourec) pagam mais</li>
+        <li>Avaliar adicao de beneficios como transporte fretado (essencial para cidades pequenas), cesta basica, vale-alimentacao</li>
+        <li>Considerar bonus de entrada (R$ 300-500) para posicoes criticas com alta dificuldade de preenchimento</li>
+        <li>Para intermitentes: garantir carga horaria minima atrativa e transparencia sobre jornada</li>
+      </ul>
+      <p style="font-size: 13px; color: #2874a6; font-weight: 600; margin-top: 10px;">Impacto estimado: aumento de 25% na taxa de aceitacao de propostas</p>
+    </div>
+
+    <div class="strategy-card" style="border-left: 4px solid #3498db;">
+      <h4><span class="icon" style="background: #e8f0fe; color: #3498db;">7</span> Automacao e Otimizacao do Processo Seletivo <span class="action-priority medium">MEDIA</span></h4>
+      <ul>
+        <li>Implementar triagem automatizada no VagasPro com filtros por localizacao, disponibilidade e requisitos minimos</li>
+        <li>Usar WhatsApp Business API para comunicacao automatica com candidatos (agendamento, lembretes, status)</li>
+        <li>Criar banco de talentos: candidatos que nao foram selecionados para uma vaga podem ser redirecionados para outra</li>
+        <li>Para vagas de Mobilidade (118 vagas): criar processo seletivo simplificado em 2 etapas maximo</li>
+        <li>Implementar entrevistas por video para candidatos de outras cidades (reduzir no-show)</li>
+      </ul>
+      <p style="font-size: 13px; color: #2874a6; font-weight: 600; margin-top: 10px;">Impacto estimado: reducao de 40% no tempo medio de fechamento</p>
+    </div>
+
+    <div class="strategy-card" style="border-left: 4px solid #27ae60;">
+      <h4><span class="icon" style="background: #e8f8f0; color: #27ae60;">8</span> Estrategia de Retencao (Prevencao) <span class="action-priority medium">MEDIA</span></h4>
+      <ul>
+        <li>52% das vagas sao por substituicao - cada saida gera custo de 1,5x o salario mensal</li>
+        <li>Implementar entrevistas de desligamento sistematicas para identificar causas raiz</li>
+        <li>Criar programa de integracao (onboarding) de 90 dias com acompanhamento e mentoria</li>
+        <li>Pesquisa de clima organizacional trimestral nas unidades com maior turnover</li>
+        <li>Programa de reconhecimento: funcionario do mes, premiacoes por assiduidade</li>
+        <li>Plano de carreira: mostrar perspectivas de crescimento (auxiliar > tecnico > supervisor)</li>
+      </ul>
+      <p style="font-size: 13px; color: #1e8449; font-weight: 600; margin-top: 10px;">Impacto estimado: reducao de 20-30% nas vagas de substituicao em 6 meses</p>
+    </div>
+
+    <div class="strategy-card" style="border-left: 4px solid #9b59b6;">
+      <h4><span class="icon" style="background: #f0e6ff; color: #9b59b6;">9</span> Marca Empregadora (Employer Branding) <span class="action-priority medium">MEDIA</span></h4>
+      <ul>
+        <li>Criar pagina de carreiras profissional com depoimentos de funcionarios reais</li>
+        <li>Publicar conteudo no Instagram/Facebook mostrando dia a dia das equipes</li>
+        <li>Destacar beneficios diferenciados: transporte, alimentacao, plano de saude</li>
+        <li>Participar de rankings "Melhores Empresas para Trabalhar" regionais</li>
+        <li>Divulgar casos de sucesso: funcionarios que cresceram na empresa</li>
+      </ul>
+      <p style="font-size: 13px; color: #8e44ad; font-weight: 600; margin-top: 10px;">Impacto estimado: aumento de 50% nas candidaturas espontaneas em 6 meses</p>
+    </div>
+  </div>
+
+  <!-- SECAO 8 - PLANO DE ACAO 90 DIAS -->
+  <div class="section page-break" id="plano">
+    <div class="section-header">
+      <div class="section-number">8</div>
+      <div>
+        <div class="section-title">Plano de Acao - 90 Dias</div>
+        <div class="section-subtitle">Cronograma detalhado para eliminacao do backlog</div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <h5>SEMANA 1-2: Acoes Imediatas (Quick Wins)</h5>
+        <div class="period">Dias 1-14 | Prioridade Maxima</div>
+        <p>
+          Destravar 50 vagas ja em andamento (13 em DP aguardando ambientacao/PCMSO/PGR + 18 Aprovadas + 16 Abertas + 3 em Admissao). 
+          Lancar programa de indicacao interna. Agendar 3 mutiroes presenciais em Jeceaba, BH e Cuiaba. 
+          Cadastrar todas as vagas no SINE e plataformas publicas. Iniciar campanha digital no Facebook/Instagram.
+        </p>
+      </div>
+      <div class="timeline-item">
+        <h5>SEMANA 3-4: Aceleracao do Pipeline</h5>
+        <div class="period">Dias 15-30 | Alta Prioridade</div>
+        <p>
+          Realizar mutiroes presenciais nas 5 cidades prioritarias. Firmar parcerias com SENAI, SENAC e escolas tecnicas. 
+          Implementar processo seletivo simplificado para vagas operacionais. 
+          Iniciar revisao salarial para vagas abertas ha mais de 30 dias. Meta: 40-50 novas contratacoes.
+        </p>
+      </div>
+      <div class="timeline-item">
+        <h5>SEMANA 5-8: Consolidacao e Escala</h5>
+        <div class="period">Dias 31-60 | Prioridade Media</div>
+        <p>
+          Ampliar canais de recrutamento digital com Google Ads regional. 
+          Implementar banco de talentos e reaproveitamento de candidatos. 
+          Iniciar programa de onboarding estruturado para reducao de turnover. 
+          Acompanhar KPIs semanais de recrutamento. Meta acumulada: 100-120 contratacoes.
+        </p>
+      </div>
+      <div class="timeline-item">
+        <h5>SEMANA 9-12: Sustentacao e Melhoria Continua</h5>
+        <div class="period">Dias 61-90 | Monitoramento</div>
+        <p>
+          Avaliar resultados do programa de indicacao e ajustar bonificacao. 
+          Lancar programa de marca empregadora (pagina de carreiras, conteudo social). 
+          Implementar pesquisa de clima nas unidades com maior turnover. 
+          Meta final: reducao de 70% do backlog (de 245 para ~73 vagas).
+        </p>
+      </div>
+    </div>
+
+    <div class="alert-box success">
+      <h4>Meta de 90 dias: Reduzir de 245 para ~73 vagas em aberto</h4>
+      <p>Com a execucao disciplinada deste plano, e possivel fechar aproximadamente 172 vagas em 90 dias, resultando em uma reducao de 70% do backlog atual e recuperacao de ate R$ 480.000/mes em faturamento perdido.</p>
+    </div>
+  </div>
+
+  <!-- SECAO 9 - ROI -->
+  <div class="section page-break" id="roi">
+    <div class="section-header">
+      <div class="section-number">9</div>
+      <div>
+        <div class="section-title">Projecao de ROI e Resultados</div>
+        <div class="section-subtitle">Retorno esperado sobre o investimento em aceleracao do recrutamento</div>
+      </div>
+    </div>
+
+    <div class="roi-card">
+      <h3>Recuperacao de Faturamento Estimada em 90 Dias</h3>
+      <div class="roi-value">R$ 480.000/mes</div>
+      <div class="roi-desc">Faturamento mensal recuperado ao preencher 70% das vagas produtivas em aberto<br><small style="opacity: 0.6;">Equivale a R$ 5.760.000 em receita anual recuperada</small></div>
+    </div>
+
+    <h3 style="font-size: 18px; margin: 20px 0 12px; font-weight: 700;">Investimento vs Retorno</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Iniciativa</th>
+          <th>Investimento Estimado</th>
+          <th>Retorno Esperado</th>
+          <th>ROI</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Mutiroes presenciais (3x)</strong></td>
+          <td>R$ 15.000</td>
+          <td>30-40 contratacoes</td>
+          <td><span class="badge badge-green">Alto</span></td>
+        </tr>
+        <tr>
+          <td><strong>Programa de indicacao</strong></td>
+          <td>R$ 20.000-40.000</td>
+          <td>40-60 contratacoes</td>
+          <td><span class="badge badge-green">Alto</span></td>
+        </tr>
+        <tr>
+          <td><strong>Anuncios digitais (3 meses)</strong></td>
+          <td>R$ 10.000-20.000</td>
+          <td>3x mais candidatos</td>
+          <td><span class="badge badge-green">Alto</span></td>
+        </tr>
+        <tr>
+          <td><strong>Parcerias SENAI/SINE</strong></td>
+          <td>R$ 0 (institucional)</td>
+          <td>Pipeline continuo</td>
+          <td><span class="badge badge-green">Maximo</span></td>
+        </tr>
+        <tr>
+          <td><strong>Destravar gargalos internos</strong></td>
+          <td>R$ 0 (gestao)</td>
+          <td>54 vagas movimentadas</td>
+          <td><span class="badge badge-green">Maximo</span></td>
+        </tr>
+        <tr style="background: #f0f4ff;">
+          <td><strong>TOTAL INVESTIMENTO</strong></td>
+          <td><strong>R$ 45.000-75.000</strong></td>
+          <td><strong>~145 contratacoes</strong></td>
+          <td><strong style="color: var(--accent-green);">5-8x ROI</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <div class="value success">-70%</div>
+        <div class="metric-label">Reducao do Backlog</div>
+        <p style="font-size: 11px; color: #888; margin-top: 4px;">De 245 para ~73 vagas</p>
+      </div>
+      <div class="metric-card">
+        <div class="value success">+R$ 480K</div>
+        <div class="metric-label">Faturamento Recuperado/Mes</div>
+        <p style="font-size: 11px; color: #888; margin-top: 4px;">70% da perda atual</p>
+      </div>
+      <div class="metric-card">
+        <div class="value success">-50%</div>
+        <div class="metric-label">Reducao Tempo Medio</div>
+        <p style="font-size: 11px; color: #888; margin-top: 4px;">De 22 para 11 dias</p>
+      </div>
+    </div>
+
+    <div class="alert-box success">
+      <h4>Cenario Otimista: Reducao acelerada em 60 dias</h4>
+      <p>Se todas as acoes forem implementadas com prioridade maxima e alocacao de recursos dedicada, e possivel atingir 80% de reducao em 60 dias, recuperando ate <strong>R$ 548.000/mes</strong> em faturamento e eliminando completamente os gargalos nos processos de DP, ambientacao, PCMSO e PGR.</p>
+    </div>
+  </div>
+
+  <!-- SECAO 10 - CONCLUSAO -->
+  <div class="section page-break" id="conclusao">
+    <div class="section-header">
+      <div class="section-number">10</div>
+      <div>
+        <div class="section-title">Conclusao e Proximos Passos</div>
+        <div class="section-subtitle">Resumo das acoes prioritarias e governanca do plano</div>
+      </div>
+    </div>
+
+    <div class="exec-summary">
+      <p>
+        O Grupo OPUS enfrenta um desafio significativo de recrutamento com <strong>245 vagas em aberto</strong>, 
+        das quais <strong>137 sao produtivas</strong> e representam <strong>R$ 685.000/mes em faturamento perdido</strong>. 
+        A analise revelou tres gargalos principais: sobrecarga na fase de recrutamento (148 vagas), 
+        alto volume em documentacao (47 vagas), e concentracao geografica critica em MG e SP. 
+        O plano de acao proposto combina acoes de impacto imediato (mutiroes, indicacoes, destravar gargalos) 
+        com estrategias estruturais (parcerias, automacao, retencao) para reduzir 70% do backlog em 90 dias.
+      </p>
+    </div>
+
+    <h3 style="font-size: 18px; margin: 30px 0 16px; font-weight: 700;">Top 5 Acoes Prioritarias - Proximas 48 Horas</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Acao</th>
+          <th>Responsavel</th>
+          <th>Prazo</th>
+          <th>Impacto</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1</strong></td>
+          <td>Destravar 13 vagas em DP + 3 em Admissao</td>
+          <td>Gerencia DP</td>
+          <td>48h</td>
+          <td><span class="badge badge-red">Critico</span></td>
+        </tr>
+        <tr>
+          <td><strong>2</strong></td>
+          <td>Destravar vagas em DP - agilizar ambientacao, PCMSO e PGR</td>
+          <td>DP / Seguranca do Trabalho</td>
+          <td>48h</td>
+          <td><span class="badge badge-red">Critico</span></td>
+        </tr>
+        <tr>
+          <td><strong>3</strong></td>
+          <td>Decidir sobre 9 vagas reprovadas (cancelar ou reabrir)</td>
+          <td>Coord. Recrutamento</td>
+          <td>48h</td>
+          <td><span class="badge badge-orange">Alto</span></td>
+        </tr>
+        <tr>
+          <td><strong>4</strong></td>
+          <td>Lancar programa de indicacao interna em todas as unidades</td>
+          <td>RH / Comunicacao</td>
+          <td>7 dias</td>
+          <td><span class="badge badge-orange">Alto</span></td>
+        </tr>
+        <tr>
+          <td><strong>5</strong></td>
+          <td>Agendar mutirao presencial em Jeceaba e BH</td>
+          <td>Coord. Recrutamento</td>
+          <td>14 dias</td>
+          <td><span class="badge badge-orange">Alto</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-size: 18px; margin: 30px 0 16px; font-weight: 700;">Governanca do Plano</h3>
+
+    <div class="two-col">
+      <div class="strategy-card">
+        <h4><span class="icon" style="background: #e8f0fe; color: #3498db;">&#9679;</span> Reunioes de Acompanhamento</h4>
+        <ul>
+          <li><strong>Diaria (15 min):</strong> Status das vagas criticas com recrutadores</li>
+          <li><strong>Semanal (1h):</strong> Dashboard de KPIs com gerencia de RH</li>
+          <li><strong>Quinzenal (30 min):</strong> Report executivo para diretoria</li>
+          <li><strong>Mensal (2h):</strong> Revisao estrategica completa com plano de ajustes</li>
+        </ul>
+      </div>
+      <div class="strategy-card">
+        <h4><span class="icon" style="background: #e8f8f0; color: #27ae60;">&#9679;</span> KPIs de Monitoramento</h4>
+        <ul>
+          <li><strong>Vagas em aberto:</strong> Meta 73 em 90 dias (atual: 245)</li>
+          <li><strong>Tempo medio:</strong> Meta 11 dias (atual: 23 dias)</li>
+          <li><strong>SLA cumprido:</strong> Meta 80%+ (atual: 67%)</li>
+          <li><strong>Faturamento recuperado:</strong> Meta R$ 480K/mes</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="roi-card" style="margin-top: 30px;">
+      <h3>Resultado Esperado em 90 Dias</h3>
+      <div class="roi-value">-70% Backlog</div>
+      <div class="roi-desc">De 245 vagas em aberto para aproximadamente 73 vagas<br>Recuperacao de R$ 480.000/mes em faturamento | ROI de 5-8x sobre investimento</div>
+    </div>
+  </div>
+
+  <!-- RODAPE -->
+  <div class="footer-doc">
+    <h2 style="font-size: 24px; font-weight: 800; margin-bottom: 8px;">GRUPO OPUS</h2>
+    <p>OPUS Logistica | OPUS Servicos Especializados | OPUS Manutencao | OPUS Consultoria</p>
+    <p style="margin-top: 16px;">Documento confidencial - Uso exclusivo da diretoria | Fevereiro 2026</p>
+    <p>Elaborado por: Gente &amp; Pessoas - VagasPro | Dados extraidos em 23/02/2026</p>
+    <p style="margin-top: 8px; font-size: 11px; opacity: 0.5;">Base de dados: 591 vagas historicas | Filtro: vagas com status ativo (em_recrutamento, aprovada, em_dp, em_admissao, cliente, reprovada) | Exclui vagas fechadas e canceladas</p>
+  </div>
+
+</div>
+
+</body>
+</html>

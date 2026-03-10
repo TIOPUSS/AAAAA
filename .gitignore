@@ -1,0 +1,12 @@
+node_modules/
+dist/
+backup_sql/
+attached_assets/
+*.sql
+*.sql.gz
+*.dump
+*.zip
+*.tar.gz
+.env
+.env.*
+.local/

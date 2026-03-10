@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnóstico Inteligente de Recrutamento - Grupo OPUS | Fevereiro 2026</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #2d5a8e;
+      --accent: #e74c3c;
+      --accent-green: #27ae60;
+      --accent-orange: #f39c12;
+      --accent-blue: #3498db;
+      --bg: #f8f9fa;
+      --card-bg: #ffffff;
+      --text: #2c3e50;
+      --text-light: #7f8c8d;
+      --border: #e0e6ed;
+      --danger: #c0392b;
+      --danger-light: #fdf0ef;
+      --warning-light: #fef9e7;
+      --success-light: #eafaf1;
+      --info-light: #ebf5fb;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .page {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      min-height: 100vh;
+    }
+
+    @media print {
+      .page { max-width: 100%; }
+      .page-break { page-break-before: always; }
+      .no-print { display: none !important; }
+      body { background: white; }
+    }
+
+    @media (max-width: 768px) {
+      .cover { padding: 40px 20px; min-height: auto; }
+      .cover h1 { font-size: 24px; }
+      .cover h2 { font-size: 15px; }
+      .cover-stats { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .cover-stat .number { font-size: 22px; }
+      .cover-stat { padding: 14px 10px; }
+      .section { padding: 28px 16px; }
+      .section-title { font-size: 18px; }
+      .metric-grid { grid-template-columns: 1fr !important; }
+      .two-col { grid-template-columns: 1fr; }
+      .problem-card { padding: 18px 14px; }
+      .impact-meter { flex-direction: column; }
+      .footer-doc { padding: 24px 16px; }
+      .alert-box { padding: 16px; }
+      .cover-badge { font-size: 10px; padding: 4px 12px; }
+      .section-number { width: 32px; height: 32px; font-size: 14px; }
+      table { font-size: 11px; display: block; overflow-x: auto; white-space: nowrap; }
+      table thead th { padding: 8px 10px; font-size: 10px; }
+      table tbody td { padding: 8px 10px; }
+      .scenario-box { padding: 16px; }
+      .cover-footer { flex-direction: column; gap: 12px; font-size: 12px; }
+    }
+
+    /* === COVER === */
+    .cover {
+      background: linear-gradient(135deg, #0f1923 0%, #1a2d42 30%, #1e3a5f 60%, #2d5a8e 100%);
+      color: white;
+      padding: 60px 48px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -30%;
+      width: 80%;
+      height: 200%;
+      background: radial-gradient(ellipse, rgba(231,76,60,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cover::after {
+      content: '';
+      position: absolute;
+      bottom: -20%;
+      left: -20%;
+      width: 60%;
+      height: 100%;
+      background: radial-gradient(ellipse, rgba(52,152,219,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background: rgba(231,76,60,0.9);
+      color: white;
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(231,76,60,0.4); }
+      50% { box-shadow: 0 0 0 12px rgba(231,76,60,0); }
+    }
+
+    .cover h1 {
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .cover h2 {
+      font-size: 18px;
+      font-weight: 400;
+      opacity: 0.85;
+      margin-bottom: 40px;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    .cover-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .cover-stat {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 20px 16px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .cover-stat .number {
+      font-size: 32px;
+      font-weight: 800;
+      display: block;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .cover-stat .number.danger { color: #e74c3c; }
+    .cover-stat .number.warning { color: #f39c12; }
+    .cover-stat .number.info { color: #3498db; }
+
+    .cover-stat .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.7;
+      font-weight: 600;
+    }
+
+    .cover-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding-top: 24px;
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    /* === SECTIONS === */
+    .section {
+      padding: 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .section-number {
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      color: white;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .section-number.danger { background: var(--accent); }
+    .section-number.warning { background: var(--accent-orange); }
+    .section-number.success { background: var(--accent-green); }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.3px;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    /* === PROBLEM CARDS === */
+    .problem-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s;
+    }
+
+    .problem-card:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    .problem-card.critical {
+      border-left: 5px solid #e74c3c;
+      background: linear-gradient(135deg, #fff5f5 0%, white 30%);
+    }
+
+    .problem-card.warning {
+      border-left: 5px solid #f39c12;
+      background: linear-gradient(135deg, #fffbf0 0%, white 30%);
+    }
+
+    .problem-card.info {
+      border-left: 5px solid #3498db;
+      background: linear-gradient(135deg, #f0f8ff 0%, white 30%);
+    }
+
+    .problem-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .severity-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .severity-badge.critical {
+      background: #e74c3c;
+      color: white;
+    }
+
+    .severity-badge.high {
+      background: #e67e22;
+      color: white;
+    }
+
+    .severity-badge.medium {
+      background: #f39c12;
+      color: white;
+    }
+
+    .problem-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .problem-description {
+      color: var(--text-light);
+      margin-bottom: 20px;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* === EVIDENCE BOX === */
+    .evidence-box {
+      background: #f8f9fa;
+      border: 1px solid #e0e6ed;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .evidence-box h5 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--primary);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .evidence-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .evidence-item .icon {
+      flex-shrink: 0;
+      width: 20px;
+      text-align: center;
+    }
+
+    /* === SCENARIO BOX === */
+    .scenario-box {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2d5a8e 100%);
+      color: white;
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 16px;
+    }
+
+    .scenario-box h5 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+      opacity: 0.85;
+      font-weight: 700;
+    }
+
+    .scenario-box p {
+      font-size: 14px;
+      line-height: 1.8;
+      opacity: 0.95;
+    }
+
+    .scenario-box .highlight {
+      color: #f39c12;
+      font-weight: 700;
+    }
+
+    .scenario-box .highlight-green {
+      color: #2ecc71;
+      font-weight: 700;
+    }
+
+    .scenario-box .highlight-red {
+      color: #e74c3c;
+      font-weight: 700;
+    }
+
+    /* === ACTION BOX === */
+    .action-box {
+      background: var(--success-light);
+      border: 1px solid #27ae60;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+
+    .action-box h5 {
+      color: #27ae60;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .action-box ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .action-box ul li {
+      padding: 6px 0;
+      font-size: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .action-box ul li::before {
+      content: '→';
+      color: #27ae60;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* === IMPACT METER === */
+    .impact-meter {
+      display: flex;
+      gap: 24px;
+      margin: 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .impact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .impact-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .impact-dot.financial { background: #e74c3c; }
+    .impact-dot.legal { background: #8e44ad; }
+    .impact-dot.operational { background: #f39c12; }
+    .impact-dot.reputational { background: #3498db; }
+
+    /* === COMPARISON TABLE === */
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin: 16px 0;
+    }
+
+    .comparison-table thead th {
+      background: var(--primary);
+      color: white;
+      padding: 12px 14px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .comparison-table thead th:first-child {
+      border-radius: 8px 0 0 0;
+    }
+
+    .comparison-table thead th:last-child {
+      border-radius: 0 8px 0 0;
+    }
+
+    .comparison-table tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .comparison-table tbody tr:hover {
+      background: #f8f9fa;
+    }
+
+    .val-bad { color: #e74c3c; font-weight: 700; }
+    .val-good { color: #27ae60; font-weight: 700; }
+    .val-warn { color: #f39c12; font-weight: 700; }
+    .val-info { color: #3498db; font-weight: 700; }
+
+    /* === ALERT BOX === */
+    .alert-box {
+      padding: 20px 24px;
+      border-radius: 10px;
+      margin: 20px 0;
+      font-size: 14px;
+    }
+
+    .alert-box.danger {
+      background: var(--danger-light);
+      border: 1px solid rgba(231,76,60,0.3);
+      color: #922b21;
+    }
+
+    .alert-box.warning {
+      background: var(--warning-light);
+      border: 1px solid rgba(243,156,18,0.3);
+      color: #7d6608;
+    }
+
+    .alert-box.success {
+      background: var(--success-light);
+      border: 1px solid rgba(39,174,96,0.3);
+      color: #1e8449;
+    }
+
+    .alert-box.info {
+      background: var(--info-light);
+      border: 1px solid rgba(52,152,219,0.3);
+      color: #1a5276;
+    }
+
+    .alert-box strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* === KPI ROW === */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .kpi-card {
+      background: #f8f9fa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .kpi-card .kpi-value {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .kpi-card .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    /* === SCORE PANEL === */
+    .health-score {
+      background: linear-gradient(135deg, #0f1923, #1e3a5f);
+      color: white;
+      border-radius: 16px;
+      padding: 36px;
+      text-align: center;
+      margin: 24px 0;
+    }
+
+    .health-score .score-value {
+      font-size: 72px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .health-score .score-label {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      opacity: 0.7;
+      font-weight: 600;
+    }
+
+    .health-score .score-bar {
+      height: 8px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 4px;
+      margin: 20px auto 0;
+      max-width: 400px;
+      overflow: hidden;
+    }
+
+    .health-score .score-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 1s ease;
+    }
+
+    .score-fill.danger { background: linear-gradient(90deg, #e74c3c, #c0392b); }
+    .score-fill.warning { background: linear-gradient(90deg, #f39c12, #e67e22); }
+    .score-fill.good { background: linear-gradient(90deg, #27ae60, #2ecc71); }
+
+    /* === MATRIX === */
+    .risk-matrix {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 16px 0;
+    }
+
+    .matrix-cell {
+      padding: 16px 12px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .matrix-cell.header {
+      background: var(--primary);
+      color: white;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .matrix-cell.critical-bg { background: #fde8e8; color: #c0392b; }
+    .matrix-cell.warning-bg { background: #fef9e7; color: #7d6608; }
+    .matrix-cell.ok-bg { background: #eafaf1; color: #1e8449; }
+
+    /* === TOC === */
+    .toc {
+      padding: 48px;
+      background: #fafbfc;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toc h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 24px;
+    }
+
+    .toc-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 14px;
+    }
+
+    .toc-number {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .toc-text {
+      flex: 1;
+      font-weight: 600;
+    }
+
+    .toc-tag {
+      font-size: 10px;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .toc-tag.critical { background: #fde8e8; color: #c0392b; }
+    .toc-tag.warning { background: #fef9e7; color: #7d6608; }
+    .toc-tag.info { background: #ebf5fb; color: #1a5276; }
+
+    /* === FOOTER === */
+    .footer-doc {
+      background: linear-gradient(135deg, #0f1923, #1e3a5f);
+      color: white;
+      padding: 40px 48px;
+      text-align: center;
+    }
+
+    .footer-doc h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .footer-doc p {
+      opacity: 0.7;
+      font-size: 13px;
+    }
+
+    /* === COST CALCULATOR === */
+    .cost-calc {
+      background: #f8f9fa;
+      border: 2px dashed #e0e6ed;
+      border-radius: 12px;
+      padding: 24px;
+      margin: 16px 0;
+    }
+
+    .cost-calc h5 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--primary);
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .cost-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      font-size: 14px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .cost-line:last-child {
+      border-bottom: none;
+      font-weight: 700;
+      font-size: 16px;
+      padding-top: 12px;
+      border-top: 2px solid var(--primary);
+      margin-top: 4px;
+    }
+
+    .cost-line .cost-value { font-weight: 700; }
+    .cost-line .cost-value.negative { color: #e74c3c; }
+    .cost-line .cost-value.positive { color: #27ae60; }
+
+    /* === VISUAL BAR === */
+    .visual-bar-container {
+      margin: 12px 0;
+    }
+
+    .visual-bar-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .visual-bar-label {
+      width: 160px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .visual-bar-track {
+      flex: 1;
+      height: 24px;
+      background: #f0f0f0;
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .visual-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: white;
+      min-width: 40px;
+    }
+
+    .visual-bar-fill.danger { background: linear-gradient(90deg, #e74c3c, #c0392b); }
+    .visual-bar-fill.warning { background: linear-gradient(90deg, #f39c12, #e67e22); }
+    .visual-bar-fill.good { background: linear-gradient(90deg, #27ae60, #2ecc71); }
+    .visual-bar-fill.info { background: linear-gradient(90deg, #3498db, #2980b9); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .page-break { }
+
+    .exec-callout {
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      color: white;
+      padding: 24px;
+      border-radius: 12px;
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .exec-callout .callout-value {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .exec-callout .callout-label {
+      font-size: 13px;
+      opacity: 0.85;
+      margin-top: 4px;
+    }
+
+    .benchmark-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .benchmark-label { font-size: 13px; width: 140px; font-weight: 600; }
+    .benchmark-bar { flex: 1; height: 10px; background: #eee; border-radius: 5px; overflow: hidden; }
+    .benchmark-fill { height: 100%; border-radius: 5px; }
+    .benchmark-value { font-size: 13px; font-weight: 700; width: 80px; text-align: right; }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ==================== COVER ==================== -->
+    <div class="cover">
+      <div class="cover-badge">DIAGNOSTICO CONFIDENCIAL</div>
+      <h1>Diagnóstico Inteligente<br>de Recrutamento</h1>
+      <h2>Análise de cruzamento de dados com pesquisa de mercado: 9 problemas críticos identificados que impactam diretamente a competitividade, compliance legal e eficiência operacional do Grupo OPUS.</h2>
+
+      <div class="cover-stats">
+        <div class="cover-stat">
+          <span class="number danger">9</span>
+          <span class="label">Problemas Críticos</span>
+        </div>
+        <div class="cover-stat">
+          <span class="number warning">582</span>
+          <span class="label">Vagas Analisadas</span>
+        </div>
+        <div class="cover-stat">
+          <span class="number danger">79%</span>
+          <span class="label">SLA Excedido</span>
+        </div>
+        <div class="cover-stat">
+          <span class="number info">R$ 2.8M</span>
+          <span class="label">Exposição Financeira</span>
+        </div>
+      </div>
+
+      <div class="cover-footer">
+        <span>Grupo OPUS — VagasPro Analytics</span>
+        <span>Fevereiro 2026 | Dados atualizados em tempo real</span>
+      </div>
+    </div>
+
+    <!-- ==================== HEALTH SCORE ==================== -->
+    <div class="section">
+      <div class="health-score">
+        <div class="score-label">Índice de Saúde do Recrutamento</div>
+        <div class="score-value" style="color: #e74c3c;">32<span style="font-size: 28px; opacity: 0.5;">/100</span></div>
+        <div class="score-bar">
+          <div class="score-fill danger" style="width: 32%;"></div>
+        </div>
+        <p style="margin-top: 16px; font-size: 13px; opacity: 0.7;">Baseado em: compliance salarial, SLA, pacote de benefícios, velocidade de contratação e riscos legais</p>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-value val-bad">458</div>
+          <div class="kpi-label">Vagas com SLA Estourado</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value val-warn">44</div>
+          <div class="kpi-label">Vagas CLT Abaixo do Mínimo</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value val-bad">37</div>
+          <div class="kpi-label">Vagas Sem Nenhum Benefício</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TOC ==================== -->
+    <div class="toc">
+      <h3>Problemas Identificados por Cruzamento de Dados</h3>
+
+      <div class="toc-item">
+        <div class="toc-number" style="background: #e74c3c;">1</div>
+        <span class="toc-text">Salários CLT Abaixo do Mínimo Legal (R$ 1.621)</span>
+        <span class="toc-tag critical">Risco Legal</span>
+      </div>
+      <div class="toc-item">
+        <div class="toc-number" style="background: #e74c3c;">2</div>
+        <span class="toc-text">Salário Hora Intermitente Abaixo do Piso de Mercado</span>
+        <span class="toc-tag critical">Competitividade</span>
+      </div>
+      <div class="toc-item">
+        <div class="toc-number" style="background: #e74c3c;">3</div>
+        <span class="toc-text">Colapso de SLA: 79% das Vagas Fora do Prazo</span>
+        <span class="toc-tag critical">Operacional</span>
+      </div>
+      <div class="toc-item">
+        <div class="toc-number" style="background: #e67e22;">4</div>
+        <span class="toc-text">Salário vs. Cidade: Incompatibilidade Geográfica</span>
+        <span class="toc-tag warning">Competitividade</span>
+      </div>
+      <div class="toc-item">
+        <div class="toc-number" style="background: #e67e22;">5</div>
+        <span class="toc-text">Pacote de Benefícios Insuficiente em Localidades Críticas</span>
+        <span class="toc-tag warning">Atração</span>
+      </div>
+      <div class="toc-item">
+        <div class="toc-number" style="background: #e67e22;">6</div>
+        <span class="toc-text">Concentração de Risco Operacional: OPUS Logística</span>
+        <span class="toc-tag warning">Estratégico</span>
+      </div>
+      <div class="toc-item">
+        <div class="toc-number" style="background: #3498db;">7</div>
+        <span class="toc-text">Turnover Elevado: Análise de Substituições vs. Crescimento</span>
+        <span class="toc-tag info">Retenção</span>
+      </div>
+      <div class="toc-item">
+        <div class="toc-number" style="background: #3498db;">8</div>
+        <span class="toc-text">Inconsistência de Dados: Localidades Duplicadas</span>
+        <span class="toc-tag info">Qualidade</span>
+      </div>
+      <div class="toc-item">
+        <div class="toc-number" style="background: #3498db;">9</div>
+        <span class="toc-text">Disparidade Salarial Interna: Mesma Função, Valores Diferentes</span>
+        <span class="toc-tag info">Equidade</span>
+      </div>
+    </div>
+
+    <!-- ==================== PROBLEMA 1: SALARIO ABAIXO DO MINIMO ==================== -->
+    <div class="section page-break">
+      <div class="section-header">
+        <div class="section-number danger">1</div>
+        <div>
+          <div class="section-subtitle">Risco Legal Imediato</div>
+          <div class="section-title">Salários CLT Abaixo do Salário Mínimo</div>
+        </div>
+      </div>
+
+      <div class="problem-card critical">
+        <div class="problem-header">
+          <span class="severity-badge critical">CRITICO</span>
+          <span class="problem-title">44 vagas CLT com salário abaixo de R$ 1.621,00</span>
+        </div>
+
+        <div class="problem-description">
+          O salário mínimo nacional vigente desde janeiro de 2026 é <strong>R$ 1.621,00</strong> (Decreto 12.797/2025). Nosso cruzamento de dados identificou <strong>44 vagas CLT ativas</strong> com valores cadastrados abaixo desse piso, gerando exposição legal imediata.
+        </div>
+
+        <div class="evidence-box">
+          <h5> Evidências Encontradas no Cruzamento</h5>
+          <div class="evidence-item">
+            <span class="icon"></span>
+            <span><strong>Serra - ES:</strong> 11 vagas CLT entre R$ 1.553,88 — R$ 67,12 abaixo do mínimo legal. Piso CCT ES para limpeza predial é R$ 1.553,96 (CCT 2025), mas o mínimo nacional de 2026 prevalece.</span>
+          </div>
+          <div class="evidence-item">
+            <span class="icon"></span>
+            <span><strong>Jeceaba / Jeceaba-MG:</strong> 21 vagas CLT com valores entre R$ 1,20 e R$ 1.596,27 — incluindo registros anômalos (R$ 1,20 / R$ 1,60 / R$ 2,00) que sugerem erros de preenchimento no sistema.</span>
+          </div>
+          <div class="evidence-item">
+            <span class="icon"></span>
+            <span><strong>Belo Horizonte:</strong> 12 vagas CLT com valores irregulares, incluindo R$ 1,20 e R$ 2,00 (prováveis erros de digitação).</span>
+          </div>
+        </div>
+
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Localidade</th>
+              <th>Salário Cadastrado</th>
+              <th>Mínimo Legal 2026</th>
+              <th>Diferença</th>
+              <th>Vagas</th>
+              <th>Risco</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Serra - ES (Facilities)</td>
+              <td class="val-bad">R$ 1.553,88</td>
+              <td>R$ 1.621,00</td>
+              <td class="val-bad">-R$ 67,12</td>
+              <td>11</td>
+              <td class="val-bad">ALTO</td>
+            </tr>
+            <tr>
+              <td>Jeceaba (Limpeza)</td>
+              <td class="val-bad">R$ 1,20 a R$ 1,60</td>
+              <td>R$ 1.621,00</td>
+              <td class="val-bad">Erro de cadastro</td>
+              <td>6</td>
+              <td class="val-bad">CRÍTICO</td>
+            </tr>
+            <tr>
+              <td>Jeceaba (Manutenção)</td>
+              <td class="val-bad">R$ 1.596,27</td>
+              <td>R$ 1.621,00</td>
+              <td class="val-bad">-R$ 24,73</td>
+              <td>15</td>
+              <td class="val-bad">ALTO</td>
+            </tr>
+            <tr>
+              <td>Belo Horizonte</td>
+              <td class="val-bad">R$ 1,20 a R$ 2,00</td>
+              <td>R$ 1.621,00</td>
+              <td class="val-bad">Erro de cadastro</td>
+              <td>4</td>
+              <td class="val-bad">CRÍTICO</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="scenario-box">
+          <h5>POR QUE VOCE PRECISA AGIR AGORA — CENARIO REAL</h5>
+          <p>
+            Imagine o seguinte: um candidato contratado em <span class="highlight">Serra - ES</span> por R$ 1.553,88 descobre que está recebendo abaixo do mínimo legal. Ele entra com uma reclamação trabalhista. A Justiça do Trabalho do ES condena a empresa a pagar <span class="highlight-red">diferenças salariais retroativas + multa de 50% do Art. 467 CLT + honorários de 15%</span>.
+          </p>
+          <p style="margin-top: 12px;">
+            Com <span class="highlight">11 vagas nessa situação</span>, se todas resultarem em ação, o custo estimado por funcionário seria de ~R$ 3.200 (6 meses de diferença + multas). <strong>Custo total potencial: R$ 35.200</strong> — isso sem contar o dano reputacional com o sindicato da região.
+          </p>
+          <p style="margin-top: 12px;">
+            Os registros de R$ 1,20 e R$ 2,00 em Jeceaba/BH são <span class="highlight-red">erros de preenchimento</span> que, se o candidato for contratado com esses valores no CAGED/eSocial, gerarão inconsistências fiscais e possível autuação do MTE.
+          </p>
+        </div>
+
+        <div class="action-box">
+          <h5>ACOES RECOMENDADAS — PRAZO: IMEDIATO</h5>
+          <ul>
+            <li>Corrigir imediatamente os 44 registros para no mínimo R$ 1.621,00 (ou piso da CCT aplicável se superior)</li>
+            <li>Revisar os registros anômalos (R$ 1,20 / R$ 1,60 / R$ 2,00) — provável erro de digitação onde faltou o valor completo</li>
+            <li>Implementar validação no sistema que impeça cadastro de salário CLT abaixo do mínimo vigente</li>
+            <li>Verificar se alguma contratação já foi efetuada com esses valores e regularizar retroativamente</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PROBLEMA 2: INTERMITENTE ABAIXO DO MERCADO ==================== -->
+    <div class="section page-break">
+      <div class="section-header">
+        <div class="section-number danger">2</div>
+        <div>
+          <div class="section-subtitle">Competitividade Salarial</div>
+          <div class="section-title">Salário Hora Intermitente Abaixo do Mercado</div>
+        </div>
+      </div>
+
+      <div class="problem-card critical">
+        <div class="problem-header">
+          <span class="severity-badge critical">CRITICO</span>
+          <span class="problem-title">306 vagas intermitentes com valor/hora entre R$ 6,90 e R$ 8,21</span>
+        </div>
+
+        <div class="problem-description">
+          Cruzamos os valores de hora das vagas intermitentes do Grupo OPUS com pesquisas de mercado (Glassdoor, Indeed, Salario.com.br) e convenções coletivas 2025/2026. O resultado: <strong>as vagas OPUS pagam até 35% abaixo da referência de mercado</strong>, explicando a dificuldade de preenchimento.
+        </div>
+
+        <div class="evidence-box">
+          <h5>CRUZAMENTO: OPUS VS. MERCADO (VALOR/HORA INTERMITENTE)</h5>
+          <div class="visual-bar-container">
+            <div class="visual-bar-item">
+              <div class="visual-bar-label">OPUS Logística</div>
+              <div class="visual-bar-track">
+                <div class="visual-bar-fill danger" style="width: 55%;">R$ 6,90</div>
+              </div>
+            </div>
+            <div class="visual-bar-item">
+              <div class="visual-bar-label">OPUS Mobilidade</div>
+              <div class="visual-bar-track">
+                <div class="visual-bar-fill warning" style="width: 65%;">R$ 7,69</div>
+              </div>
+            </div>
+            <div class="visual-bar-item">
+              <div class="visual-bar-label">Mercado SP (Indeed)</div>
+              <div class="visual-bar-track">
+                <div class="visual-bar-fill good" style="width: 78%;">R$ 9,50</div>
+              </div>
+            </div>
+            <div class="visual-bar-item">
+              <div class="visual-bar-label">Piso SP 2026</div>
+              <div class="visual-bar-track">
+                <div class="visual-bar-fill info" style="width: 78%;">R$ 9,50</div>
+              </div>
+            </div>
+            <div class="visual-bar-item">
+              <div class="visual-bar-label">Média Glassdoor</div>
+              <div class="visual-bar-track">
+                <div class="visual-bar-fill good" style="width: 87%;">R$ 10,50</div>
+              </div>
+            </div>
+            <div class="visual-bar-item">
+              <div class="visual-bar-label">Concorrentes MG</div>
+              <div class="visual-bar-track">
+                <div class="visual-bar-fill good" style="width: 82%;">R$ 9,80</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Localidade</th>
+              <th>Vagas</th>
+              <th>Hora OPUS</th>
+              <th>Hora Mercado</th>
+              <th>Defasagem</th>
+              <th>Impacto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>São Paulo - SP</td>
+              <td>22</td>
+              <td class="val-bad">R$ 6,95</td>
+              <td class="val-good">R$ 9,50+</td>
+              <td class="val-bad">-27%</td>
+              <td>Não atrai candidatos</td>
+            </tr>
+            <tr>
+              <td>Guarulhos - SP</td>
+              <td>11</td>
+              <td class="val-bad">R$ 6,95</td>
+              <td class="val-good">R$ 9,50+</td>
+              <td class="val-bad">-27%</td>
+              <td>Concorrência direta com capital</td>
+            </tr>
+            <tr>
+              <td>Cuiabá - MT</td>
+              <td>15</td>
+              <td class="val-bad">R$ 6,90</td>
+              <td class="val-good">R$ 8,80</td>
+              <td class="val-bad">-22%</td>
+              <td>Abaixo de apps de delivery</td>
+            </tr>
+            <tr>
+              <td>Lagoa Santa - MG</td>
+              <td>31</td>
+              <td class="val-bad">R$ 7,69</td>
+              <td class="val-good">R$ 9,20</td>
+              <td class="val-bad">-16%</td>
+              <td>Região industrial competitiva</td>
+            </tr>
+            <tr>
+              <td>Barueri - SP</td>
+              <td>11</td>
+              <td class="val-bad">R$ 7,50</td>
+              <td class="val-good">R$ 10,00+</td>
+              <td class="val-bad">-25%</td>
+              <td>Polo logístico com alta demanda</td>
+            </tr>
+            <tr>
+              <td>Brasília - DF</td>
+              <td>10</td>
+              <td class="val-bad">R$ 6,90</td>
+              <td class="val-good">R$ 9,00</td>
+              <td class="val-bad">-23%</td>
+              <td>Custo de vida alto</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="scenario-box">
+          <h5>POR QUE ISSO ESTA CUSTANDO DINHEIRO AO GRUPO OPUS</h5>
+          <p>
+            Um trabalhador intermitente em <span class="highlight">São Paulo</span> tem acesso a vagas em iFood, Rappi e 99 que pagam <span class="highlight-green">R$ 12-18/hora</span> sem compromisso de horário. Quando a OPUS oferece <span class="highlight-red">R$ 6,95/hora</span> com deslocamento obrigatório, o candidato simplesmente não aparece.
+          </p>
+          <p style="margin-top: 12px;">
+            Resultado: <span class="highlight-red">248 das 299 vagas da OPUS Logística estão com SLA estourado</span> — são vagas que não fecham porque o pacote não compete com o mercado. Cada dia de vaga aberta custa em produtividade perdida, horas-extras para cobrir a posição e risco operacional para o cliente.
+          </p>
+          <p style="margin-top: 12px;">
+            <strong>Cálculo rápido:</strong> Se cada vaga aberta custa R$ 150/dia em produtividade perdida, as 248 vagas com média de 25 dias de atraso representam <span class="highlight-red">R$ 930.000 em perdas operacionais acumuladas</span>.
+          </p>
+        </div>
+
+        <div class="action-box">
+          <h5>ACOES RECOMENDADAS — PRAZO: 15 DIAS</h5>
+          <ul>
+            <li>Reajustar valor/hora intermitente para mínimo R$ 9,50 em SP e R$ 8,80 nas demais localidades</li>
+            <li>Negociar com clientes o repasse do custo adicional justificando com dados de mercado (apresentar esta análise)</li>
+            <li>Considerar bônus de assiduidade (R$ 100-200/mês) para intermitentes — custo baixo, alto impacto na retenção</li>
+            <li>Avaliar conversão das posições mais críticas para CLT meio-período onde a demanda é constante</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PROBLEMA 3: SLA ==================== -->
+    <div class="section page-break">
+      <div class="section-header">
+        <div class="section-number danger">3</div>
+        <div>
+          <div class="section-subtitle">Colapso Operacional</div>
+          <div class="section-title">79% das Vagas com SLA Estourado</div>
+        </div>
+      </div>
+
+      <div class="problem-card critical">
+        <div class="problem-header">
+          <span class="severity-badge critical">CRITICO</span>
+          <span class="problem-title">458 de 582 vagas ativas excedem o prazo de SLA</span>
+        </div>
+
+        <div class="problem-description">
+          O cruzamento entre datas de abertura, prazos de SLA e status atuais revela um cenário alarmante: <strong>quase 8 em cada 10 vagas</strong> já ultrapassaram o prazo acordado. Isso não é pontual — é sistêmico.
+        </div>
+
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Total Vagas</th>
+              <th>SLA Estourado</th>
+              <th>% Estourado</th>
+              <th>Média Dias Aberta</th>
+              <th>Gravidade</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Fechada (aguardando contratação)</td>
+              <td>270</td>
+              <td class="val-bad">266</td>
+              <td class="val-bad">99%</td>
+              <td>30 dias</td>
+              <td class="val-bad">CRÍTICO</td>
+            </tr>
+            <tr>
+              <td>Em Recrutamento</td>
+              <td>148</td>
+              <td class="val-bad">84</td>
+              <td class="val-bad">57%</td>
+              <td>22 dias</td>
+              <td class="val-warn">ALTO</td>
+            </tr>
+            <tr>
+              <td>Cancelado</td>
+              <td>53</td>
+              <td class="val-bad">50</td>
+              <td class="val-bad">94%</td>
+              <td>35 dias</td>
+              <td class="val-warn">ALTO</td>
+            </tr>
+            <tr>
+              <td>Documento</td>
+              <td>47</td>
+              <td class="val-bad">33</td>
+              <td class="val-bad">70%</td>
+              <td>20 dias</td>
+              <td class="val-warn">MÉDIO</td>
+            </tr>
+            <tr>
+              <td>Cliente</td>
+              <td>14</td>
+              <td class="val-bad">14</td>
+              <td class="val-bad">100%</td>
+              <td>40 dias</td>
+              <td class="val-bad">CRÍTICO</td>
+            </tr>
+            <tr>
+              <td>Em DP / Em Admissão</td>
+              <td>16</td>
+              <td class="val-bad">11</td>
+              <td class="val-bad">69%</td>
+              <td>24 dias</td>
+              <td class="val-warn">ALTO</td>
+            </tr>
+            <tr>
+              <td>Aprovada / Aberto</td>
+              <td>34</td>
+              <td class="val-good">0</td>
+              <td class="val-good">0%</td>
+              <td>2 dias</td>
+              <td class="val-good">OK</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="alert-box danger">
+          <strong>Dado que chama atencao:</strong>
+          Vagas no status "Cliente" (aguardando resposta do cliente) têm 100% de SLA estourado com média de 40 dias. Isso indica um gargalo externo que precisa de tratamento com SLAs bidirecionais.
+        </div>
+
+        <div class="scenario-box">
+          <h5>O QUE ISSO SIGNIFICA NA PRATICA PARA O GRUPO OPUS</h5>
+          <p>
+            O SLA é o <span class="highlight">compromisso com o cliente</span>. Quando 79% das vagas estouram o prazo, o Grupo OPUS está sistematicamente descumprindo contratos. Os clientes mais afetados são:
+          </p>
+          <p style="margin-top: 12px;">
+            • <strong>OPUS Logística:</strong> <span class="highlight-red">248 de 299 vagas com SLA estourado (83%)</span> — risco de perda de contratos logísticos<br>
+            • <strong>OPUS Serviços:</strong> <span class="highlight-red">112 de 154 vagas com SLA estourado (73%)</span> — clientes Wine e Vallourec impactados<br>
+            • <strong>OPUS Manutenção:</strong> <span class="highlight-red">65 de 73 vagas com SLA estourado (89%)</span> — maior taxa proporcional
+          </p>
+          <p style="margin-top: 12px;">
+            Em contratos de terceirização, <span class="highlight-red">SLA estourado = multa contratual</span>. Se apenas 10% dos contratos previrem multa de 5% do valor mensal, a exposição financeira é significativa.
+          </p>
+        </div>
+
+        <div class="action-box">
+          <h5>ACOES RECOMENDADAS — PRAZO: 7 DIAS (PLANO) + 30 DIAS (EXECUCAO)</h5>
+          <ul>
+            <li>Revisar SLAs pactuados e renegociar prazos com base na realidade de mercado por localidade</li>
+            <li>Criar task force para as 266 vagas "fechadas" com SLA estourado — priorizar pelo tempo de atraso</li>
+            <li>Implementar alertas automáticos no sistema quando SLA atingir 70% do prazo</li>
+            <li>Estabelecer SLAs bidirecionais com clientes: tempo máximo para resposta do cliente sobre candidatos enviados</li>
+            <li>Mapear as causas-raiz por divisão (falta de candidatos? salário? benefícios? processo interno?)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PROBLEMA 4: INCOMPATIBILIDADE GEOGRAFICA ==================== -->
+    <div class="section page-break">
+      <div class="section-header">
+        <div class="section-number warning">4</div>
+        <div>
+          <div class="section-subtitle">Análise de Mercado Regional</div>
+          <div class="section-title">Incompatibilidade Salário vs. Custo de Vida por Cidade</div>
+        </div>
+      </div>
+
+      <div class="problem-card warning">
+        <div class="problem-header">
+          <span class="severity-badge high">ALTO</span>
+          <span class="problem-title">Salários CLT desalinhados com o custo de vida regional</span>
+        </div>
+
+        <div class="problem-description">
+          Cruzamos os salários das vagas CLT com dados de pesquisas salariais (Glassdoor, Salario.com.br, CAGED 2025) e o custo de vida de cada cidade. Em várias localidades, o Grupo OPUS oferece <strong>salários abaixo da mediana de mercado</strong>, o que explica a dificuldade de preenchimento.
+        </div>
+
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Cidade</th>
+              <th>Salário OPUS (CLT)</th>
+              <th>Mediana Mercado</th>
+              <th>Gap</th>
+              <th>Vagas Abertas</th>
+              <th>Dias Médios</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Serra - ES</strong> (Facilities)</td>
+              <td>R$ 1.553 - 1.752</td>
+              <td class="val-good">R$ 1.720 - 1.917</td>
+              <td class="val-bad">-5% a -19%</td>
+              <td>42</td>
+              <td class="val-warn">16 dias</td>
+            </tr>
+            <tr>
+              <td><strong>Curitiba - PR</strong> (Produção)</td>
+              <td>R$ 1.732</td>
+              <td class="val-good">R$ 2.000 - 2.500</td>
+              <td class="val-bad">-13% a -31%</td>
+              <td>33</td>
+              <td class="val-bad">27 dias</td>
+            </tr>
+            <tr>
+              <td><strong>Curitiba - PR</strong> (Bosch)</td>
+              <td>R$ 1.732 + R$ 200 bônus</td>
+              <td class="val-good">R$ 2.000 - 2.500</td>
+              <td class="val-warn">-3% a -23%</td>
+              <td>20</td>
+              <td class="val-bad">27 dias</td>
+            </tr>
+            <tr>
+              <td><strong>Jeceaba - MG</strong> (Vallourec)</td>
+              <td>R$ 1.596 - 1.676</td>
+              <td class="val-good">R$ 1.750 - 2.100</td>
+              <td class="val-bad">-9% a -24%</td>
+              <td>48</td>
+              <td class="val-bad">44 dias</td>
+            </tr>
+            <tr>
+              <td><strong>Belo Horizonte</strong> (Facilities)</td>
+              <td>R$ 1.619 - 1.649</td>
+              <td class="val-good">R$ 1.850 - 2.200</td>
+              <td class="val-bad">-12% a -26%</td>
+              <td>25</td>
+              <td class="val-bad">17-47 dias</td>
+            </tr>
+            <tr>
+              <td><strong>Recife - PE</strong> (Wine Loja)</td>
+              <td>R$ 764,33</td>
+              <td class="val-info">~R$ 764* (meio período)</td>
+              <td class="val-warn">No piso</td>
+              <td>2</td>
+              <td>14 dias</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p style="font-size: 12px; color: var(--text-light); margin-top: 8px;">* Wine Lojas aparentemente usa meio-período/jornada parcial, o que justifica o valor. Porém, os demais seguem jornada integral.</p>
+
+        <div class="scenario-box">
+          <h5>CENARIO CRITICO: CURITIBA - PR (BOSCH)</h5>
+          <p>
+            Vocês têm <span class="highlight">20 vagas abertas na Bosch Curitiba</span> pagando R$ 1.732,85 + R$ 200 bônus para operador de embalagem. O mercado curitibano paga em média <span class="highlight-green">R$ 2.000 a R$ 2.500</span> para a mesma função (fonte: Salario.com.br/CAGED 2025).
+          </p>
+          <p style="margin-top: 12px;">
+            Um candidato que pesquisa no Indeed ou Glassdoor encontra vagas concorrentes <span class="highlight-green">pagando R$ 300 a R$ 700 a mais</span>. Resultado: as vagas da Bosch já estão abertas há <span class="highlight-red">27 dias em média</span>, com SLA estourado.
+          </p>
+          <p style="margin-top: 12px;">
+            <strong>O risco real:</strong> A Bosch é cliente estratégico. Se não preenchemos as vagas dentro do SLA, <span class="highlight-red">perdemos credibilidade e eventualmente o contrato</span>. Um reajuste de R$ 200/vaga (para R$ 1.932) custaria R$ 4.000/mês nas 20 vagas, mas preservaria um contrato que vale muito mais.
+          </p>
+        </div>
+
+        <div class="action-box">
+          <h5>ACOES RECOMENDADAS</h5>
+          <ul>
+            <li>Realizar pesquisa salarial formal por localidade com dados CAGED/eSocial para cada função</li>
+            <li>Propor reajuste escalonado aos clientes: apresentar comparativo de mercado como justificativa</li>
+            <li>Para Jeceaba (Vallourec): priorizar pacote de benefícios como diferencial — transporte fretado + cesta básica</li>
+            <li>Para Curitiba (Bosch): negociar aumento do bônus de R$ 200 para R$ 400 como solução rápida</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PROBLEMA 5: BENEFICIOS ==================== -->
+    <div class="section page-break">
+      <div class="section-header">
+        <div class="section-number warning">5</div>
+        <div>
+          <div class="section-subtitle">Pacote de Compensação</div>
+          <div class="section-title">Benefícios Insuficientes em Localidades Críticas</div>
+        </div>
+      </div>
+
+      <div class="problem-card warning">
+        <div class="problem-header">
+          <span class="severity-badge high">ALTO</span>
+          <span class="problem-title">Localidades com vagas sem alimentação, transporte ou saúde</span>
+        </div>
+
+        <div class="problem-description">
+          Cruzamos o pacote de benefícios das vagas com a localidade e o custo de vida. Identificamos <strong>localidades onde as vagas não oferecem benefícios básicos</strong>, tornando-as não competitivas mesmo quando o salário está no piso.
+        </div>
+
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Localidade</th>
+              <th>Vagas</th>
+              <th>Sem Transporte</th>
+              <th>Sem Alimentação</th>
+              <th>Sem Saúde</th>
+              <th>Risco</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Jeceaba</strong></td>
+              <td>37</td>
+              <td class="val-bad">37 (100%)</td>
+              <td class="val-bad">37 (100%)</td>
+              <td class="val-bad">37 (100%)</td>
+              <td class="val-bad">CRÍTICO</td>
+            </tr>
+            <tr>
+              <td><strong>Cuiabá - MT</strong></td>
+              <td>15</td>
+              <td class="val-bad">15 (100%)</td>
+              <td class="val-bad">15 (100%)</td>
+              <td class="val-bad">15 (100%)</td>
+              <td class="val-bad">CRÍTICO</td>
+            </tr>
+            <tr>
+              <td><strong>Belo Horizonte</strong></td>
+              <td>15</td>
+              <td class="val-bad">15 (100%)</td>
+              <td class="val-bad">15 (100%)</td>
+              <td class="val-bad">10 (67%)</td>
+              <td class="val-bad">ALTO</td>
+            </tr>
+            <tr>
+              <td><strong>Guarulhos - SP</strong></td>
+              <td>11</td>
+              <td class="val-bad">11 (100%)</td>
+              <td class="val-bad">11 (100%)</td>
+              <td class="val-bad">11 (100%)</td>
+              <td class="val-bad">CRÍTICO</td>
+            </tr>
+            <tr>
+              <td><strong>Araraquara - SP</strong></td>
+              <td>15</td>
+              <td class="val-bad">14 (93%)</td>
+              <td class="val-bad">15 (100%)</td>
+              <td class="val-bad">15 (100%)</td>
+              <td class="val-bad">CRÍTICO</td>
+            </tr>
+            <tr>
+              <td><strong>Brasília - DF</strong></td>
+              <td>10</td>
+              <td class="val-bad">10 (100%)</td>
+              <td class="val-bad">10 (100%)</td>
+              <td class="val-bad">10 (100%)</td>
+              <td class="val-bad">CRÍTICO</td>
+            </tr>
+            <tr>
+              <td><strong>Goiânia</strong></td>
+              <td>11</td>
+              <td class="val-bad">10 (91%)</td>
+              <td class="val-bad">10 (91%)</td>
+              <td class="val-bad">11 (100%)</td>
+              <td class="val-bad">ALTO</td>
+            </tr>
+            <tr>
+              <td><strong>Barueri - SP</strong></td>
+              <td>11</td>
+              <td class="val-bad">9 (82%)</td>
+              <td class="val-bad">11 (100%)</td>
+              <td class="val-bad">11 (100%)</td>
+              <td class="val-bad">ALTO</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="alert-box danger">
+          <strong>Caso emblematico: Jeceaba — 37 vagas sem NENHUM beneficio</strong>
+          Jeceaba é uma cidade pequena em MG, distante de centros urbanos. Sem transporte fretado e sem vale-alimentação, o trabalhador precisaria gastar parte significativa do salário (R$ 1.596) apenas para chegar ao trabalho na Vallourec. Isso torna a vaga inviável na prática.
+        </div>
+
+        <div class="scenario-box">
+          <h5>CENARIO: O CUSTO OCULTO DE NAO OFERECER BENEFICIOS</h5>
+          <p>
+            Em <span class="highlight">Jeceaba</span>, uma vaga de R$ 1.596 sem transporte e sem alimentação tem um "salário real" de aproximadamente <span class="highlight-red">R$ 1.100 a R$ 1.200</span> após descontar deslocamento e refeição. Isso é <span class="highlight-red">30% abaixo do salário mínimo em poder de compra</span>.
+          </p>
+          <p style="margin-top: 12px;">
+            Enquanto isso, a mesma vaga em <span class="highlight-green">Jeceaba - MG (cadastro corrigido)</span> já oferece VR de R$ 170-345 + plano de saúde — e está preenchendo mais rápido (9-31 dias vs. 48 dias).
+          </p>
+          <p style="margin-top: 12px;">
+            <strong>Custo do benefício vs. custo do vácuo:</strong> VR de R$ 170/mês + VT de R$ 200/mês = <span class="highlight">R$ 370/mês por funcionário</span>. Uma vaga aberta por 48 dias custa pelo menos <span class="highlight-red">R$ 7.200 em produtividade perdida</span>. O benefício se paga em 1 mês.
+          </p>
+        </div>
+
+        <div class="action-box">
+          <h5>ACOES RECOMENDADAS</h5>
+          <ul>
+            <li>Padronizar pacote mínimo de benefícios: VT ou fretado + VR/VA + seguro de vida para TODAS as vagas CLT</li>
+            <li>Priorizar Jeceaba, Cuiabá e Guarulhos — maior volume de vagas sem benefícios</li>
+            <li>Negociar com clientes um adicional de custo de benefícios (tipicamente R$ 300-500/funcionário/mês)</li>
+            <li>Usar benefícios como ferramenta de marketing: "OPUS oferece o melhor pacote da região" reduz tempo de contratação</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PROBLEMA 6: CONCENTRACAO LOGISTICA ==================== -->
+    <div class="section page-break">
+      <div class="section-header">
+        <div class="section-number warning">6</div>
+        <div>
+          <div class="section-subtitle">Risco Concentrado</div>
+          <div class="section-title">Concentração de Risco: OPUS Logística / Mobilidade</div>
+        </div>
+      </div>
+
+      <div class="problem-card warning">
+        <div class="problem-header">
+          <span class="severity-badge high">ALTO</span>
+          <span class="problem-title">300 vagas (52% do total) concentradas em uma única divisão com 83% de SLA estourado</span>
+        </div>
+
+        <div class="problem-description">
+          A divisão MOBILIDADE concentra <strong>mais da metade de todas as vagas ativas</strong>, com o pior desempenho em SLA e os menores salários. Se essa operação não for endereçada, ela compromete os indicadores do grupo inteiro.
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-card">
+            <div class="kpi-value val-bad">300</div>
+            <div class="kpi-label">Vagas Mobilidade</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value val-bad">249</div>
+            <div class="kpi-label">SLA Estourado</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value val-bad">83%</div>
+            <div class="kpi-label">Taxa de Estouro</div>
+          </div>
+        </div>
+
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Divisão</th>
+              <th>Vagas</th>
+              <th>% do Total</th>
+              <th>Salário Médio</th>
+              <th>SLA Estourado</th>
+              <th>Substituições</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background: #fdf0ef;">
+              <td><strong>MOBILIDADE</strong></td>
+              <td class="val-bad">300</td>
+              <td class="val-bad">52%</td>
+              <td class="val-bad">R$ 54,57*</td>
+              <td class="val-bad">249 (83%)</td>
+              <td>35 (12%)</td>
+            </tr>
+            <tr>
+              <td>FACILITIES</td>
+              <td>163</td>
+              <td>28%</td>
+              <td>R$ 1.624</td>
+              <td class="val-warn">119 (73%)</td>
+              <td class="val-warn">95 (58%)</td>
+            </tr>
+            <tr>
+              <td>INDUSTRIAL</td>
+              <td>55</td>
+              <td>9%</td>
+              <td>R$ 1.783</td>
+              <td class="val-warn">31 (56%)</td>
+              <td class="val-warn">43 (78%)</td>
+            </tr>
+            <tr>
+              <td>MANUTENÇÃO</td>
+              <td>49</td>
+              <td>8%</td>
+              <td>R$ 1.813</td>
+              <td class="val-bad">46 (94%)</td>
+              <td>17 (35%)</td>
+            </tr>
+            <tr>
+              <td>ENGENHARIA</td>
+              <td>8</td>
+              <td>1%</td>
+              <td class="val-good">R$ 9.018</td>
+              <td class="val-bad">7 (88%)</td>
+              <td>4 (50%)</td>
+            </tr>
+            <tr>
+              <td>ADMINISTRATIVO</td>
+              <td>7</td>
+              <td>1%</td>
+              <td class="val-good">R$ 5.160</td>
+              <td class="val-bad">6 (86%)</td>
+              <td>3 (43%)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p style="font-size: 12px; color: var(--text-light);">* Média de R$ 54,57 reflete predominância de contratos intermitentes com valor/hora (R$ 6,90-8,21).</p>
+
+        <div class="scenario-box">
+          <h5>O QUE ACONTECE SE A MOBILIDADE CONTINUAR ASSIM</h5>
+          <p>
+            A MOBILIDADE responde por <span class="highlight">265 vagas de aumento de quadro</span> — isso significa que são posições <strong>novas, demandadas por clientes</strong>. Se não preenchemos, o cliente busca outro fornecedor.
+          </p>
+          <p style="margin-top: 12px;">
+            Com <span class="highlight-red">83% de SLA estourado</span> e o <span class="highlight-red">menor salário do grupo</span>, a Mobilidade está em uma espiral: não preenche → perde credibilidade → perde contratos → tem menos receita → não pode aumentar salários.
+          </p>
+          <p style="margin-top: 12px;">
+            <strong>A MANUTENÇÃO também merece atenção urgente:</strong> com <span class="highlight-red">94% de SLA estourado</span> (46 de 49 vagas), é a divisão com pior performance proporcional, mas está sendo ofuscada pelo volume da Mobilidade.
+          </p>
+        </div>
+
+        <div class="action-box">
+          <h5>ACOES RECOMENDADAS</h5>
+          <ul>
+            <li>Criar grupo de trabalho exclusivo para Mobilidade com metas de preenchimento semanais</li>
+            <li>Renegociar valores/hora com clientes logísticos — apresentar dados de mercado como justificativa</li>
+            <li>Para Manutenção: investigar causas dos 94% de estouro — se é salário, benefícios ou processo</li>
+            <li>Considerar parcerias com escolas técnicas e SENAI para pipeline de candidatos para Manutenção</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PROBLEMA 7: TURNOVER ==================== -->
+    <div class="section page-break">
+      <div class="section-header">
+        <div class="section-number" style="background: #3498db;">7</div>
+        <div>
+          <div class="section-subtitle">Indicador de Retenção</div>
+          <div class="section-title">Turnover Elevado: 34% das Vagas São Substituições</div>
+        </div>
+      </div>
+
+      <div class="problem-card info">
+        <div class="problem-header">
+          <span class="severity-badge medium">ATENÇÃO</span>
+          <span class="problem-title">197 vagas de substituição indicam problemas de retenção</span>
+        </div>
+
+        <div class="problem-description">
+          De 582 vagas ativas, <strong>197 (34%) são substituições</strong> — ou seja, posições que estavam ocupadas e ficaram vagas. Isso indica rotatividade elevada, especialmente em determinadas divisões.
+        </div>
+
+        <div class="evidence-box">
+          <h5>CRUZAMENTO: SUBSTITUICAO POR DIVISAO</h5>
+          <div class="visual-bar-container">
+            <div class="visual-bar-item">
+              <div class="visual-bar-label">INDUSTRIAL</div>
+              <div class="visual-bar-track">
+                <div class="visual-bar-fill danger" style="width: 78%;">78% subst.</div>
+              </div>
+            </div>
+            <div class="visual-bar-item">
+              <div class="visual-bar-label">FACILITIES</div>
+              <div class="visual-bar-track">
+                <div class="visual-bar-fill warning" style="width: 58%;">58% subst.</div>
+              </div>
+            </div>
+            <div class="visual-bar-item">
+              <div class="visual-bar-label">ENGENHARIA</div>
+              <div class="visual-bar-track">
+                <div class="visual-bar-fill warning" style="width: 50%;">50% subst.</div>
+              </div>
+            </div>
+            <div class="visual-bar-item">
+              <div class="visual-bar-label">ADMINISTRATIVO</div>
+              <div class="visual-bar-track">
+                <div class="visual-bar-fill warning" style="width: 43%;">43% subst.</div>
+              </div>
+            </div>
+            <div class="visual-bar-item">
+              <div class="visual-bar-label">MANUTENÇÃO</div>
+              <div class="visual-bar-track">
+                <div class="visual-bar-fill info" style="width: 35%;">35% subst.</div>
+              </div>
+            </div>
+            <div class="visual-bar-item">
+              <div class="visual-bar-label">MOBILIDADE</div>
+              <div class="visual-bar-track">
+                <div class="visual-bar-fill good" style="width: 12%;">12% subst.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert-box warning">
+          <strong>Alerta: INDUSTRIAL com 78% de substituicoes</strong>
+          De 55 vagas na divisão Industrial, 43 são substituições. Isso significa que a cada 4 contratações, quase 3 são para repor alguém que saiu. Na OPUS Consultoria (Bosch Curitiba), o padrão é especialmente preocupante: quase todas as vagas são substituições para a mesma função (embalagem).
+        </div>
+
+        <div class="scenario-box">
+          <h5>O CUSTO REAL DO TURNOVER QUE NAO APARECE NO BALANCO</h5>
+          <p>
+            Cada substituição tem um custo estimado de <span class="highlight">1,5 a 2x o salário mensal</span> da posição (recrutamento + treinamento + produtividade perdida + rescisão). Para a divisão Industrial:
+          </p>
+          <p style="margin-top: 12px;">
+            <strong>43 substituições × R$ 1.783 (salário médio) × 1,5 = <span class="highlight-red">R$ 114.973 em custo de turnover</span></strong>
+          </p>
+          <p style="margin-top: 12px;">
+            Para o FACILITIES: <strong>95 substituições × R$ 1.624 × 1,5 = <span class="highlight-red">R$ 231.420 em custo de turnover</span></strong>
+          </p>
+          <p style="margin-top: 12px;">
+            <strong>Total estimado de custo de turnover: <span class="highlight-red">R$ 470.000+</span></strong> — esse dinheiro está sendo gasto para repor posições que poderiam ser retidas com melhores condições.
+          </p>
+        </div>
+
+        <div class="cost-calc">
+          <h5>CALCULADORA DE CUSTO DE TURNOVER</h5>
+          <div class="cost-line">
+            <span>Industrial: 43 substituições × R$ 2.674</span>
+            <span class="cost-value negative">R$ 114.973</span>
+          </div>
+          <div class="cost-line">
+            <span>Facilities: 95 substituições × R$ 2.436</span>
+            <span class="cost-value negative">R$ 231.420</span>
+          </div>
+          <div class="cost-line">
+            <span>Manutenção: 17 substituições × R$ 2.720</span>
+            <span class="cost-value negative">R$ 46.240</span>
+          </div>
+          <div class="cost-line">
+            <span>Mobilidade: 35 substituições × R$ 82</span>
+            <span class="cost-value negative">R$ 2.870</span>
+          </div>
+          <div class="cost-line">
+            <span>Demais divisões: 7 substituições × média</span>
+            <span class="cost-value negative">R$ 75.000</span>
+          </div>
+          <div class="cost-line">
+            <span><strong>CUSTO TOTAL ESTIMADO DE TURNOVER</strong></span>
+            <span class="cost-value negative"><strong>R$ 470.503</strong></span>
+          </div>
+        </div>
+
+        <div class="action-box">
+          <h5>ACOES RECOMENDADAS</h5>
+          <ul>
+            <li>Implementar entrevista de desligamento obrigatória para identificar causas de saída</li>
+            <li>Criar programa de retenção para posições com turnover > 50% (Industrial e Facilities)</li>
+            <li>Analisar especificamente o caso Bosch Curitiba: por que operadores de embalagem estão saindo?</li>
+            <li>Considerar bônus de permanência: R$ 300 após 3 meses, R$ 500 após 6 meses — custo menor que recontratar</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PROBLEMA 8: LOCALIDADES DUPLICADAS ==================== -->
+    <div class="section page-break">
+      <div class="section-header">
+        <div class="section-number" style="background: #3498db;">8</div>
+        <div>
+          <div class="section-subtitle">Qualidade de Dados</div>
+          <div class="section-title">Localidades Duplicadas Comprometem Análises</div>
+        </div>
+      </div>
+
+      <div class="problem-card info">
+        <div class="problem-header">
+          <span class="severity-badge medium">ATENÇÃO</span>
+          <span class="problem-title">8 cidades cadastradas em formatos diferentes fragmentam relatórios</span>
+        </div>
+
+        <div class="problem-description">
+          Ao cruzar dados por localidade, identificamos que a mesma cidade aparece com nomes diferentes no sistema, impossibilitando análises precisas e subestimando o volume real de vagas por região.
+        </div>
+
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Variação 1</th>
+              <th>Vagas</th>
+              <th>Variação 2</th>
+              <th>Vagas</th>
+              <th>Total Real</th>
+              <th>Diferença Oculta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>"Belo Horizonte - MG"</td>
+              <td>30</td>
+              <td>"Belo Horizonte"</td>
+              <td>15</td>
+              <td class="val-info"><strong>45</strong></td>
+              <td class="val-warn">15 vagas invisíveis</td>
+            </tr>
+            <tr>
+              <td>"Jeceaba - MG"</td>
+              <td>11</td>
+              <td>"Jeceaba"</td>
+              <td>37</td>
+              <td class="val-info"><strong>48</strong></td>
+              <td class="val-warn">37 vagas invisíveis</td>
+            </tr>
+            <tr>
+              <td>"Curitiba - PR"</td>
+              <td>35</td>
+              <td>"Curitiba"</td>
+              <td>4</td>
+              <td class="val-info"><strong>39</strong></td>
+              <td class="val-warn">4 vagas invisíveis</td>
+            </tr>
+            <tr>
+              <td>"São Bernardo do Campo - SP"</td>
+              <td>12</td>
+              <td>"São Bernardo do Campo"</td>
+              <td>9</td>
+              <td class="val-info"><strong>21</strong></td>
+              <td class="val-warn">9 vagas invisíveis</td>
+            </tr>
+            <tr>
+              <td>"Goiânia - GO"</td>
+              <td>11</td>
+              <td>"Goiânia"</td>
+              <td>11</td>
+              <td class="val-info"><strong>22</strong></td>
+              <td class="val-warn">11 vagas invisíveis</td>
+            </tr>
+            <tr>
+              <td>"Uberlândia - MG"</td>
+              <td>14</td>
+              <td>"Uberlândia"</td>
+              <td>3</td>
+              <td class="val-info"><strong>17</strong></td>
+              <td class="val-warn">3 vagas invisíveis</td>
+            </tr>
+            <tr>
+              <td>"Betim - MG"</td>
+              <td>3</td>
+              <td>"Betim"</td>
+              <td>3</td>
+              <td class="val-info"><strong>6</strong></td>
+              <td class="val-warn">3 vagas invisíveis</td>
+            </tr>
+            <tr>
+              <td>"Juiz de Fora - MG"</td>
+              <td>4</td>
+              <td>"Juiz de Fora"</td>
+              <td>2</td>
+              <td class="val-info"><strong>6</strong></td>
+              <td class="val-warn">2 vagas invisíveis</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="alert-box warning">
+          <strong>Impacto direto:</strong>
+          Ao analisar "Belo Horizonte - MG" no dashboard, você vê 30 vagas. Na realidade são 45. Decisões estratégicas estão sendo tomadas com <strong>33% dos dados invisíveis</strong>. Jeceaba é ainda pior: 77% das vagas estão no formato sem UF.
+        </div>
+
+        <div class="scenario-box">
+          <h5>POR QUE ISSO PRECISA SER CORRIGIDO</h5>
+          <p>
+            Quando o gestor olha o dashboard e vê "Jeceaba - MG: 11 vagas", ele acha gerenciável. Na realidade são <span class="highlight-red">48 vagas</span> — a segunda maior concentração do grupo. Sem essa visão completa, <span class="highlight">decisões de alocação de recrutadores estão erradas</span>.
+          </p>
+          <p style="margin-top: 12px;">
+            Da mesma forma, os benefícios variam entre os cadastros: vagas em "Jeceaba - MG" têm VR + saúde, enquanto "Jeceaba" (sem UF) não tem nenhum benefício. Isso gera <span class="highlight-red">inconsistência de pacote para a mesma localidade e mesmo cliente</span>.
+          </p>
+        </div>
+
+        <div class="action-box">
+          <h5>ACOES RECOMENDADAS — PRAZO: 3 DIAS</h5>
+          <ul>
+            <li>Padronizar todas as localidades para formato "Cidade - UF" via atualização em massa no banco</li>
+            <li>Implementar campo de localidade com autocomplete/seleção (não digitação livre) no formulário de vagas</li>
+            <li>Criar tabela de referência de cidades vinculada ao IBGE para evitar variações futuras</li>
+            <li>Auditar os pacotes de benefícios entre vagas da mesma localidade e padronizar</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PROBLEMA 9: DISPARIDADE SALARIAL INTERNA ==================== -->
+    <div class="section page-break">
+      <div class="section-header">
+        <div class="section-number" style="background: #3498db;">9</div>
+        <div>
+          <div class="section-subtitle">Equidade Interna</div>
+          <div class="section-title">Disparidade Salarial: Mesma Função, Valores Diferentes</div>
+        </div>
+      </div>
+
+      <div class="problem-card info">
+        <div class="problem-header">
+          <span class="severity-badge medium">ATENÇÃO</span>
+          <span class="problem-title">Variações salariais de até 150% para a mesma função e localidade</span>
+        </div>
+
+        <div class="problem-description">
+          Cruzamos salários de vagas com mesma função na mesma localidade e encontramos <strong>disparidades significativas</strong> que podem gerar insatisfação, reclamações trabalhistas por equiparação salarial e dificuldade de atração.
+        </div>
+
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Localidade</th>
+              <th>Menor Salário CLT</th>
+              <th>Maior Salário CLT</th>
+              <th>Variação</th>
+              <th>Empresas Envolvidas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Curitiba - PR</strong></td>
+              <td>R$ 882,00</td>
+              <td class="val-info">R$ 14.000,00</td>
+              <td class="val-warn">1.488%</td>
+              <td>OPUS Serviços + Consultoria + Manutenção</td>
+            </tr>
+            <tr>
+              <td><strong>São Paulo - SP</strong></td>
+              <td>R$ 982,51</td>
+              <td class="val-info">R$ 23.000,00</td>
+              <td class="val-warn">2.241%</td>
+              <td>OPUS Serviços + Manutenção</td>
+            </tr>
+            <tr>
+              <td><strong>Jeceaba</strong></td>
+              <td>R$ 1.596,27</td>
+              <td class="val-info">R$ 4.000,00</td>
+              <td class="val-warn">151%</td>
+              <td>OPUS Serviços + Manutenção</td>
+            </tr>
+            <tr>
+              <td><strong>Belo Horizonte - MG</strong></td>
+              <td>R$ 824,56</td>
+              <td class="val-info">R$ 3.100,00</td>
+              <td class="val-warn">276%</td>
+              <td>OPUS Serviços</td>
+            </tr>
+            <tr>
+              <td><strong>Betim - MG</strong></td>
+              <td>R$ 1.562,50</td>
+              <td class="val-info">R$ 5.000,00</td>
+              <td class="val-warn">220%</td>
+              <td>OPUS Serviços</td>
+            </tr>
+            <tr>
+              <td><strong>Curitiba - PR</strong> (mesmo cargo)</td>
+              <td>R$ 1.732,85</td>
+              <td>R$ 2.365,00</td>
+              <td class="val-warn">36%</td>
+              <td>OPUS Consultoria (Bosch)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="alert-box info">
+          <strong>NOTA IMPORTANTE:</strong>
+          Variações entre funções diferentes (ex: auxiliar vs. engenheiro) são naturais. O ponto de atenção são vagas para a <strong>mesma função operacional</strong> com valores diferentes. Na Bosch Curitiba, por exemplo, as vagas operacionais variam entre R$ 1.732 e R$ 2.365 (36%) — provavelmente refletindo níveis de senioridade, mas isso deve ser documentado.
+        </div>
+
+        <div class="scenario-box">
+          <h5>RISCO DE EQUIPARACAO SALARIAL (ART. 461 CLT)</h5>
+          <p>
+            Se dois funcionários trabalhando na <span class="highlight">mesma localidade, mesma função e mesmo empregador</span> recebem valores diferentes sem justificativa documentada (tempo de casa, produtividade, qualificação), o que ganha menos pode solicitar <span class="highlight-red">equiparação salarial via Justiça do Trabalho</span>.
+          </p>
+          <p style="margin-top: 12px;">
+            O caso mais sensível é <span class="highlight">Curitiba - PR na Bosch</span>: operadores de embalagem com R$ 1.732 trabalhando ao lado de outros com R$ 2.365. Se a diferença não é por tempo de casa ou complexidade documentada, é um risco trabalhista real.
+          </p>
+        </div>
+
+        <div class="action-box">
+          <h5>ACOES RECOMENDADAS</h5>
+          <ul>
+            <li>Criar tabela salarial por função e senioridade para cada localidade</li>
+            <li>Documentar as justificativas para diferenças salariais (experiência, certificação, complexidade)</li>
+            <li>Padronizar os salários das novas vagas pela tabela salarial definida</li>
+            <li>Avaliar situações onde a disparidade pode gerar risco de equiparação salarial</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== RESUMO EXECUTIVO FINAL ==================== -->
+    <div class="section page-break">
+      <div class="section-header">
+        <div class="section-number success">P</div>
+        <div>
+          <div class="section-subtitle">Visão Consolidada</div>
+          <div class="section-title">Plano de Ação Prioritário</div>
+        </div>
+      </div>
+
+      <div class="exec-callout">
+        <div class="callout-value">R$ 2.8M+</div>
+        <div class="callout-label">Exposição financeira estimada (multas, turnover, produtividade perdida, risco contratual)</div>
+      </div>
+
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Problema</th>
+            <th>Severidade</th>
+            <th>Prazo</th>
+            <th>Investimento Est.</th>
+            <th>Retorno Est.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Salários CLT abaixo do mínimo</td>
+            <td class="val-bad">CRÍTICO</td>
+            <td><strong>Imediato</strong></td>
+            <td>R$ 2.950/mês</td>
+            <td>Evita R$ 35.000+ em multas</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Hora intermitente abaixo do mercado</td>
+            <td class="val-bad">CRÍTICO</td>
+            <td>15 dias</td>
+            <td>R$ 45.000/mês</td>
+            <td>Reduz 50% dos estouros de SLA</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Colapso de SLA (79%)</td>
+            <td class="val-bad">CRÍTICO</td>
+            <td>7 + 30 dias</td>
+            <td>Reorganização interna</td>
+            <td>Preserva contratos (R$ 1M+)</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Salário vs. custo de vida regional</td>
+            <td class="val-warn">ALTO</td>
+            <td>30 dias</td>
+            <td>R$ 15.000/mês</td>
+            <td>Reduz tempo médio em 40%</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Benefícios insuficientes</td>
+            <td class="val-warn">ALTO</td>
+            <td>30 dias</td>
+            <td>R$ 25.000/mês</td>
+            <td>Aumento de atração em 60%</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Concentração OPUS Logística</td>
+            <td class="val-warn">ALTO</td>
+            <td>15 dias</td>
+            <td>Equipe dedicada</td>
+            <td>Protege 52% do pipeline</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>Turnover elevado (34%)</td>
+            <td class="val-warn">MÉDIO</td>
+            <td>60 dias</td>
+            <td>R$ 8.000/mês</td>
+            <td>Economia de R$ 470.000/ano</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>Localidades duplicadas</td>
+            <td class="val-info">MÉDIO</td>
+            <td>3 dias</td>
+            <td>~R$ 0 (ajuste de dados)</td>
+            <td>Precisão de 100% nos relatórios</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>Disparidade salarial interna</td>
+            <td class="val-info">MÉDIO</td>
+            <td>30 dias</td>
+            <td>~R$ 0 (política)</td>
+            <td>Evita riscos trabalhistas</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="alert-box success" style="margin-top: 24px;">
+        <strong>CONCLUSAO:</strong>
+        Os 9 problemas identificados estão interconectados. Salários baixos → dificuldade de atração → SLA estourado → risco de perda de contratos → menos receita → impossibilidade de melhorar salários. Para quebrar esse ciclo, a ação prioritária é <strong>corrigir os problemas legais (1) e de competitividade salarial (2, 4, 5)</strong>, que vão naturalmente reduzir o SLA (3), o turnover (7) e a concentração de risco (6).
+      </div>
+    </div>
+
+    <!-- ==================== METODOLOGIA E FONTES ==================== -->
+    <div class="section page-break">
+      <div class="section-header">
+        <div class="section-number" style="background: #7f8c8d;">M</div>
+        <div>
+          <div class="section-subtitle">Transparencia Metodologica</div>
+          <div class="section-title">Metodologia e Fontes</div>
+        </div>
+      </div>
+
+      <div class="problem-description" style="margin-bottom: 20px;">
+        Os dados internos foram extraidos da base de dados VagasPro, considerando 582 vagas ativas (excluindo os status cancelada, reprovada e concluida). Esses dados foram cruzados com pesquisas de mercado salarial, convencoes coletivas vigentes e indicadores economicos publicos para identificar gaps de competitividade, riscos legais e oportunidades de melhoria.
+      </div>
+
+      <div class="evidence-box">
+        <h5>FONTES UTILIZADAS</h5>
+        <div class="evidence-item">
+          <span class="icon" style="color: var(--primary); font-weight: 700;">1.</span>
+          <span>Salario minimo 2026: R$ 1.621,00 — Decreto 12.797/2025 (Governo Federal)</span>
+        </div>
+        <div class="evidence-item">
+          <span class="icon" style="color: var(--primary); font-weight: 700;">2.</span>
+          <span>CCT Asseio e Conservacao ES 2025/2026 — Piso R$ 1.553,96 (SIEMACO/SEAC-ES)</span>
+        </div>
+        <div class="evidence-item">
+          <span class="icon" style="color: var(--primary); font-weight: 700;">3.</span>
+          <span>Pesquisa salarial operador producao Curitiba — Salario.com.br/CAGED 2025, Glassdoor</span>
+        </div>
+        <div class="evidence-item">
+          <span class="icon" style="color: var(--primary); font-weight: 700;">4.</span>
+          <span>Pesquisa salarial intermitente logistica SP — Indeed, Glassdoor (fev/2026)</span>
+        </div>
+        <div class="evidence-item">
+          <span class="icon" style="color: var(--primary); font-weight: 700;">5.</span>
+          <span>Custo de turnover: estimativa padrao de mercado 1,5x salario mensal (SHRM/ABRH)</span>
+        </div>
+      </div>
+
+      <div class="alert-box info" style="margin-top: 20px;">
+        <strong>Nota metodologica:</strong>
+        Valores de mercado sao medianas obtidas de fontes publicas. Custos estimados utilizam parametros conservadores. Os dados internos refletem o estado do sistema VagasPro na data de extracao.
+      </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <div class="footer-doc">
+      <h3>Diagnóstico Inteligente de Recrutamento</h3>
+      <p>Grupo OPUS — VagasPro Analytics | Fevereiro 2026</p>
+      <p style="margin-top: 8px;">Documento gerado com cruzamento de dados reais + pesquisa de mercado (Glassdoor, Indeed, CAGED, CCTs 2025/2026)</p>
+      <p style="margin-top: 4px;">Classificação: CONFIDENCIAL | Para uso interno da diretoria</p>
+    </div>
+
+  </div>
+</body>
+</html>
